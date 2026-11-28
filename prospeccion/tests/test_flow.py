@@ -93,8 +93,9 @@ if __name__ == "__main__": unittest.main(verbosity=2)
 class TBridge(unittest.TestCase):
     def test_puente(self):
         import bridge
-        c = setup(); ready(c); first_send(c, core.SimProvider()); th = thread(c)
+        c = setup(); ready(c)
         self.assertEqual(len(bridge.export_gmail_drafts(c, CFG["id"])), 1)
+        first_send(c, core.SimProvider()); th = thread(c)
         msg = dict(id="g1", threadId=th, **{"from": "Laura <laura@palmaazul.example>"}, subject="Re", body="Nos interesa, ¿cuánto cuesta?")
         self.assertEqual(bridge.import_inbox(c, [msg, msg])[1][1], "duplicado")
         self.assertEqual(c.execute("SELECT v FROM cursor").fetchone()[0], "g1")
