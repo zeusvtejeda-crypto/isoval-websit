@@ -2,7 +2,7 @@
 export default function ThemeToggle() {
   const toggle = () => {
     const el = document.documentElement;
-    const cur = el.getAttribute("data-theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const cur = el.getAttribute("data-theme") ?? "dark";
     const next = cur === "dark" ? "light" : "dark";
     el.setAttribute("data-theme", next);
     try { localStorage.setItem("forma-theme", next); } catch { /* modo privado */ }
