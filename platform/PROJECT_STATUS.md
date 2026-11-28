@@ -28,3 +28,6 @@ Hosting/BD de producción · dominio/subdominio · proveedor correo · claves VA
 
 ## Producción (28-nov-2026)
 Vercel `forma-platform` (rama claude/premium-training-platform-h9coea), BD Neon, propietario creado, protección SSO desactivada. Cron diario en Vercel Hobby (`vercel.json`); para alertas cada 10 min usar cron externo con `POST /api/jobs/tick` + JOBS_TOKEN o plan Pro/VPS. Cambio de contraseña en Ajustes.
+
+## Integración de Atlas Studio (Codex)
+Adoptado: proveedor OpenAI, foto de portada, descanso persistente, E2E móvil + axe (`npm run test:e2e`, 10 comprobaciones OK en Chromium). Pendiente: E2E en WebKit/Firefox. No adoptado: enlace que exige login (se mantiene enlace privado por decisión del propietario).

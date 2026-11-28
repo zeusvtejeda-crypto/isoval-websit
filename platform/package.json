@@ -11,7 +11,8 @@
     "test": "vitest run",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
-    "jobs:run": "tsx scripts/run-jobs.ts"
+    "jobs:run": "tsx scripts/run-jobs.ts",
+    "test:e2e": "node tests/e2e.mjs"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
@@ -28,7 +29,9 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
+    "axe-core": "^4.14.1",
     "drizzle-kit": "^0.31.11",
+    "playwright": "^1.65.1",
     "tsx": "^4.23.15",
     "typescript": "5.9",
     "vitest": "^5.1.2"
