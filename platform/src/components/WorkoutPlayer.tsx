@@ -28,13 +28,19 @@ export default function WorkoutPlayer({ token, dayId, dayName, exercises, init }
   };
   const ensure = async () => { if (sid) return sid; const j = await api("start", { dayId }); setSid(j.session.id); return j.session.id as string; };
 
-  const startRest = (sec: number) => {
+  const KEY = `forma-rest-${dayId}`;
+  const startRest = (sec: number, endAt?: number) => {
     if (tick.current) clearInterval(tick.current); if (sec <= 0) { setRest(null); return; }
-    const end = Date.now() + sec * 1000; setRest({ left: sec, total: sec });
+    const end = endAt ?? Date.now() + sec * 1000; setRest({ left: Math.max(0, Math.round((end - Date.now()) / 1000)), total: sec });
+    try { localStorage.setItem(KEY, JSON.stringify({ end, sec })); } catch { /* modo privado */ }
     tick.current = setInterval(() => { const left = Math.max(0, Math.round((end - Date.now()) / 1000)); setRest({ left, total: sec });
-      if (left === 0) { clearInterval(tick.current!); try { navigator.vibrate?.([200, 100, 200]); const a = new AudioContext(); const o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 880; o.start(); o.stop(a.currentTime + 0.25); } catch { /* sin audio */ } setTimeout(() => setRest(null), 2500); } }, 500);
+      if (left === 0) { clearInterval(tick.current!); try { localStorage.removeItem(KEY); } catch { /* */ } try { navigator.vibrate?.([200, 100, 200]); const a = new AudioContext(); const o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 880; o.start(); o.stop(a.currentTime + 0.25); } catch { /* sin audio */ } setTimeout(() => setRest(null), 2500); } }, 500);
   };
-  useEffect(() => () => { if (tick.current) clearInterval(tick.current); }, []);
+  useEffect(() => {
+    try { const s = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (s && s.end > Date.now()) startRest(s.sec, s.end); else localStorage.removeItem(KEY); } catch { /* */ }
+    return () => { if (tick.current) clearInterval(tick.current); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const toggleSet = async (e: PEx, i: number) => {
     setErr(""); const cur = vals[e.id]![i]!;
@@ -71,6 +77,6 @@ export default function WorkoutPlayer({ token, dayId, dayName, exercises, init }
       {open === e.id && <div style={{ marginTop: ".8rem" }}>{e.exercise.animation && <ExerciseViewer spec={e.exercise.animation} name={e.exercise.name} />}<div style={{ marginTop: ".8rem" }}><ExerciseInfo e={e.exercise} /></div></div>}
     </section>))}
     <button className="btn" style={{ width: "100%", marginTop: "1rem" }} onClick={() => { if (doneN < total && !confirm(`Te faltan ${total - doneN} series. ¿Terminar de todos modos?`)) return; void finish(); }}>Terminar entrenamiento</button>
-    {rest && <div className="timer glass" role="timer" aria-live="off"><span>⏱ {String(Math.floor(rest.left / 60)).padStart(2, "0")}:{String(rest.left % 60).padStart(2, "0")}</span><button className="btn ghost sm" onClick={() => startRest(rest.left + 15)}>+15s</button><button className="btn ghost sm" onClick={() => { if (tick.current) clearInterval(tick.current); setRest(null); }}>Saltar</button></div>}
+    {rest && <div className="timer glass" role="timer" aria-live="off"><span>⏱ {String(Math.floor(rest.left / 60)).padStart(2, "0")}:{String(rest.left % 60).padStart(2, "0")}</span><button className="btn ghost sm" onClick={() => startRest(rest.left + 15)}>+15s</button><button className="btn ghost sm" onClick={() => { if (tick.current) clearInterval(tick.current); try { localStorage.removeItem(KEY); } catch { /* */ } setRest(null); }}>Saltar</button></div>}
   </>);
 }

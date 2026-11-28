@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ token: string
   const weeksLeft = a ? Math.max(0, Math.ceil((diffDays(today, a.endDate) + 1) / 7)) : 0;
   const total = a ? a.weeks * 7 : 1; const elapsed = a ? Math.min(total, Math.max(0, diffDays(a.startDate, today) + 1)) : 0;
   return (<>
-    <section className="hero"><div className="muted small">Hola,</div><h1>{c.name.split(" ")[0]}</h1>
+    <section className="hero photo"><div className="muted small">Hola,</div><h1>{c.name.split(" ")[0]}</h1>
       {a && routine ? <><div>{routine.name}</div><div className="bar" style={{ margin: ".8rem 0 .4rem", background: "rgba(255,255,255,.28)" }}><i style={{ width: `${(elapsed / total) * 100}%`, background: "#fff" }} /></div>
         <div className="small">{notStarted ? `Inicia el ${a.startDate}` : expired ? "Rutina vencida" : `${weeksLeft} ${weeksLeft === 1 ? "semana restante" : "semanas restantes"} · vence el ${a.endDate}`}</div></> : <div>Aún no tienes una rutina asignada.</div>}
     </section>

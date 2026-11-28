@@ -216,3 +216,13 @@ describe("cambio de contraseña", () => {
     expect((await login(u!.email, "otra-contrasena-larga")).token).toBeTruthy();
   });
 });
+
+describe("proveedor OpenAI", () => {
+  it("se activa solo con AI_PROVIDER=openai y clave", async () => {
+    const { activeProvider } = await import("@/server/services/ai");
+    expect(activeProvider().id).toBe("rules");
+    process.env.AI_PROVIDER = "openai"; process.env.OPENAI_API_KEY = "x";
+    expect(activeProvider().id).toBe("openai");
+    delete process.env.AI_PROVIDER; delete process.env.OPENAI_API_KEY;
+  });
+});

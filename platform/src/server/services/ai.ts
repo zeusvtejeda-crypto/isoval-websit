@@ -2,6 +2,7 @@ import { and, eq, isNull, or } from "drizzle-orm";
 import { db, schema as s } from "@/db/client";
 import { AppError, notFound } from "@/lib/errors";
 import { anthropicProvider } from "../ai/anthropic";
+import { openaiProvider } from "../ai/openai";
 import { rulesProvider } from "../ai/rules";
 import { proposalSchema, type AIProvider, type Proposal } from "../ai/types";
 import { createRoutine } from "./routines";
@@ -10,6 +11,7 @@ import { audit } from "./audit";
 import type { Ctx } from "../ctx";
 
 export function activeProvider(): AIProvider {
+  if (process.env.AI_PROVIDER === "openai" && process.env.OPENAI_API_KEY) return openaiProvider();
   return process.env.AI_PROVIDER === "anthropic" && process.env.ANTHROPIC_API_KEY && process.env.AI_MODEL ? anthropicProvider() : rulesProvider;
 }
 
