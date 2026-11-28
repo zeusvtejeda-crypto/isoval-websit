@@ -1,4 +1,5 @@
 // Crea el gimnasio y el propietario inicial SOLO si no existe ningún usuario. Lee BOOTSTRAP_* (variables temporales).
+export {};
 const { db, pool, schema: s } = await import("../src/db/client");
 const { createUser } = await import("../src/server/services/auth");
 const email = process.env.BOOTSTRAP_EMAIL, password = process.env.BOOTSTRAP_PASSWORD, gym = process.env.BOOTSTRAP_GYM ?? "Gimnasio";
