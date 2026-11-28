@@ -1,0 +1,14 @@
+{
+  "name": "isoval-voice-receptionist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:sim": "MODE=sim node src/server.js",
+    "test": "node --test test/*.test.js",
+    "latency": "node scripts/latency.js",
+    "deploy:elevenlabs": "node scripts/deploy-elevenlabs.js"
+  }
+}
