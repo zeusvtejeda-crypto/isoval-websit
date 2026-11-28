@@ -12,5 +12,5 @@ const foreign = names.filter((n) => !["gyms","users","sessions","clients","body_
 console.log(`[predeploy] tablas existentes en public: ${names.length}; ajenas a Forma: ${foreign.length}${foreign.length ? " -> " + foreign.slice(0, 20).join(", ") : ""}`);
 if (foreign.length) { console.log("[predeploy] BD NO VACÍA: no se migra. Usa una BD nueva para Forma."); process.exit(0); }
 process.env.APP_ENV = "test"; process.env.TEST_DATABASE_URL = url; // reutiliza los scripts con esta URL
-execSync("npx tsx scripts/migrate.ts && npx tsx scripts/seed.ts", { stdio: "inherit", env: { ...process.env, APP_ENV: "test", TEST_DATABASE_URL: url } });
+execSync("npx tsx scripts/migrate.ts && npx tsx scripts/seed.ts && npx tsx scripts/bootstrap.ts", { stdio: "inherit", env: { ...process.env, APP_ENV: "test", TEST_DATABASE_URL: url } });
 console.log("[predeploy] migración y ejercicios aplicados");
