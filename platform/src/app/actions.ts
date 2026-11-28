@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { ZodError } from "zod";
 import { AppError } from "@/lib/errors";
 import { COOKIE, clearSessionCookie, requireUser, setSessionCookie } from "@/lib/session";
-import { login, logout } from "@/server/services/auth";
+import { changePassword, login, logout } from "@/server/services/auth";
 import * as clients from "@/server/services/clients";
 import * as routines from "@/server/services/routines";
 import * as attendance from "@/server/services/attendance";
@@ -111,4 +111,13 @@ export async function saveSettingsAction(_: unknown, f: FormData): Promise<{ err
   if (!p.success) return { error: "Valores fuera de rango" };
   await db.update(s.gyms).set({ settings: p.data }).where(and(eq(s.gyms.id, ctx.gymId)));
   revalidatePath("/settings"); return { saved: true };
+}
+
+export async function changePasswordAction(_: unknown, f: FormData): Promise<{ error?: string; saved?: boolean }> {
+  const ctx = await requireUser();
+  const next = str(f.get("next"));
+  if (next !== str(f.get("confirm"))) return { error: "La confirmación no coincide" };
+  const r = await run(() => changePassword(ctx, str(f.get("current")), next));
+  if (!r.ok) return { error: r.error };
+  await clearSessionCookie(); redirect("/login");
 }

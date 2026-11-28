@@ -52,3 +52,11 @@ export async function requireCtx(token: string | undefined) {
 export async function logout(token: string) {
   await db.delete(s.sessions).where(eq(s.sessions.tokenHash, sha256(token)));
 }
+
+export async function changePassword(ctx: Ctx, current: string, next: string) {
+  if (next.length < 12) throw new AppError(400, "La nueva contraseña debe tener al menos 12 caracteres");
+  const [u] = await db.select().from(s.users).where(eq(s.users.id, ctx.userId));
+  if (!u || !(await verifyPassword(current, u.passwordHash))) throw new AppError(400, "La contraseña actual no es correcta");
+  await db.update(s.users).set({ passwordHash: await hashPassword(next) }).where(eq(s.users.id, ctx.userId));
+  await db.delete(s.sessions).where(eq(s.sessions.userId, ctx.userId)); // cierra todas las sesiones
+}

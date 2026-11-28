@@ -1,5 +1,5 @@
 # PROJECT_STATUS — Forma
-Actualizado: 2026-11-28 · Rama `claude/premium-training-platform-h9coea` · Pruebas: 40 pasan · `next build` OK.
+Actualizado: 2026-11-28 · Rama `claude/premium-training-platform-h9coea` · Pruebas: 41 pasan · DESPLEGADO en Vercel (forma-platform) + Neon · `next build` OK.
 
 ## Terminado (UI + lógica + datos + permisos + pruebas)
 - Esquema multi-tenant PostgreSQL, migración inicial, aislamiento por gimnasio (probado).
@@ -25,3 +25,6 @@ Next.js full-stack + Postgres/Drizzle; servicios como única capa de lógica; en
 1) Revisión de entrenador y ampliar biblioteca. 2) Decidir hosting/repo propio (docs/ENVIRONMENT.md) y autorizar despliegue. 3) Credenciales correo/push/IA. 4) E2E + CI. 5) Admin de usuarios/gimnasios.
 ## Dependencias externas pendientes
 Hosting/BD de producción · dominio/subdominio · proveedor correo · claves VAPID · API key IA · entrenador revisor.
+
+## Producción (28-nov-2026)
+Vercel `forma-platform` (rama claude/premium-training-platform-h9coea), BD Neon, propietario creado, protección SSO desactivada. Cron diario en Vercel Hobby (`vercel.json`); para alertas cada 10 min usar cron externo con `POST /api/jobs/tick` + JOBS_TOKEN o plan Pro/VPS. Cambio de contraseña en Ajustes.

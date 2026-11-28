@@ -201,3 +201,18 @@ describe("IA", () => {
 });
 import { afterAll } from "vitest";
 afterAll(async () => { await pool.end(); });
+
+describe("cambio de contraseña", () => {
+  it("exige la actual, longitud mínima y cierra sesiones", async () => {
+    const { gym } = await makeGym();
+    const { changePassword } = await import("@/server/services/auth");
+    const id = await createUser({ gymId: gym.id, email: `cp-${Date.now()}@test.local`, name: "C", password: "correct-horse-battery" });
+    const ctx = { gymId: gym.id, userId: id, role: "trainer" as const };
+    await expect(changePassword(ctx, "incorrecta-xxxx", "otra-contrasena-larga")).rejects.toMatchObject({ status: 400 });
+    await expect(changePassword(ctx, "correct-horse-battery", "corta")).rejects.toMatchObject({ status: 400 });
+    await changePassword(ctx, "correct-horse-battery", "otra-contrasena-larga");
+    const [u] = await db.select().from(s.users).where(eq(s.users.id, id));
+    await expect(login(u!.email, "correct-horse-battery")).rejects.toMatchObject({ status: 401 });
+    expect((await login(u!.email, "otra-contrasena-larga")).token).toBeTruthy();
+  });
+});
