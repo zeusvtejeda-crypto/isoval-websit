@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"),
@@ -9,7 +9,7 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
-const config: NextConfig = {
+const config = {
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: [

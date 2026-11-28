@@ -1,0 +1,1 @@
+export default function NF() { return <main className="login"><div className="glass"><h1>Enlace no válido</h1><p className="muted">Este enlace no existe o fue reemplazado. Pide uno nuevo a tu entrenador.</p></div></main>; }

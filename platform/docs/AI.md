@@ -1,0 +1,2 @@
+# IA
+`AI_PROVIDER=anthropic` + `ANTHROPIC_API_KEY` + `AI_MODEL` activan el proveedor Anthropic (src/server/ai/anthropic.ts, **no probado contra la API real: falta clave**). Sin ellos se usa el generador local por reglas (etiquetado "sin IA" en la UI). Al proveedor solo se envía: texto del entrenador, nivel/objetivos/restricciones y catálogo de ejercicios; nunca nombre, correo ni teléfono. Salida validada con zod y slugs contra la biblioteca; propuesta `pending` → el entrenador edita y aprueba (crea plantilla) → asignar es un paso separado.

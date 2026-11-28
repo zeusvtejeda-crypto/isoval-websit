@@ -1,0 +1,4 @@
+# Notificaciones y automatizaciones
+Eventos: workout_started/finished, set_completed (opcional), attendance_missed, client_inactive, assignment_expiring/expired, week_completed, message_received. Se guardan en `events` (idempotentes por dedupeKey) y generan `notifications` visibles en /notifications y el panel.
+Motor: `POST /api/jobs/tick` con `Authorization: Bearer $JOBS_TOKEN`, cron cada 5–15 min (o `npm run jobs:run`). Reglas configurables en Ajustes. Inasistencia: solo con horario + tolerancia; corregible.
+Push/correo: `src/server/notify/channels.ts` define la interfaz; las entregas se encolan solo para alertas warning/critical cuando el canal está configurado. **Falta implementar y credenciales**: correo (EMAIL_PROVIDER/API_KEY/FROM, p. ej. Resend) y Web Push (VAPID_* + service worker + suscripciones). Sin ellos solo hay notificaciones in-app.
