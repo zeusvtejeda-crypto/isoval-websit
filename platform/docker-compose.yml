@@ -1,0 +1,12 @@
+# Producción/staging local. Los secretos vienen de un archivo .env del servidor (nunca del repo).
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: forma, POSTGRES_DB: forma, POSTGRES_PASSWORD: "${DB_PASSWORD:?define DB_PASSWORD}" }
+    volumes: [pgdata:/var/lib/postgresql/data]
+  app:
+    build: .
+    env_file: .env
+    depends_on: [db]
+    ports: ["3000:3000"]
+volumes: { pgdata: {} }

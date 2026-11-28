@@ -10,6 +10,7 @@ const csp = [
   "form-action 'self'",
 ].join("; ");
 const config = {
+  output: "standalone",
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: [

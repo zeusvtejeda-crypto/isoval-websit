@@ -1,0 +1,2 @@
+# Despliegue (preparado, NO ejecutado — requiere autorización)
+1. Crear BD de producción y respaldar (`pg_dump -Fc`). 2. Definir variables de `.env.example` en el host (SESSION_SECRET, DATABASE_URL, JOBS_TOKEN…). 3. `CONFIRM_PROD_MIGRATION=yes npm run db:migrate`; `npm run db:seed` (solo ejercicios, sin --demo). 4. Crear el primer usuario propietario. 5. Cron cada 10 min: `POST /api/jobs/tick` con Bearer JOBS_TOKEN. 6. Docker: `docker compose up -d --build`, o Vercel/Node con Postgres administrado.
