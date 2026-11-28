@@ -89,3 +89,14 @@ class T(unittest.TestCase):
         for t, esp in [("¿Te sirve el jueves para una llamada?", "horario"), ("Más adelante, retomamos después de enero", "mas_adelante"), ("No gracias", "rechazo"), ("Escriba a mi colega pedro@otra.example, él lleva el proyecto", "derivacion"), ("ok", "ambigua")]:
             self.assertEqual(core.classify(t)[0], esp, t)
 if __name__ == "__main__": unittest.main(verbosity=2)
+
+class TBridge(unittest.TestCase):
+    def test_puente(self):
+        import bridge
+        c = setup(); ready(c); first_send(c, core.SimProvider()); th = thread(c)
+        self.assertEqual(len(bridge.export_gmail_drafts(c, CFG["id"])), 1)
+        msg = dict(id="g1", threadId=th, **{"from": "Laura <laura@palmaazul.example>"}, subject="Re", body="Nos interesa, ¿cuánto cuesta?")
+        self.assertEqual(bridge.import_inbox(c, [msg, msg])[1][1], "duplicado")
+        self.assertEqual(c.execute("SELECT v FROM cursor").fetchone()[0], "g1")
+        import json as j; a = j.loads(c.execute("SELECT payload FROM notifications").fetchone()[0])
+        self.assertIn("wa.me/523114957286", bridge.whatsapp_link(a, "523114957286")); self.assertEqual(bridge.email_alert(a, "x@y.z")["to"], ["x@y.z"])

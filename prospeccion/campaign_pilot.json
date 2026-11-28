@@ -39,7 +39,7 @@
   "remitente": {
     "nombre": "Zeus Villegas",
     "cargo": "CEO",
-    "email": "lmvdmex@gmail.com",
+    "email": "zeusvtejeda@gmail.com",
     "firma": "ISOVAL · Arquitectura y Construcción · Tepic, Nayarit · isoval.com.mx"
   },
   "cta": "¿Le comparto una idea breve de cómo lo abordaríamos, o prefiere que se la envíe a quien lleve el proyecto?",
@@ -71,9 +71,11 @@
     ]
   },
   "avisos": {
-    "canal": "WhatsApp + correo (lmvdmex@gmail.com); simulado hasta conectar",
+    "canal": "WhatsApp 3114957286 + correo",
     "responsable": "Zeus Villegas",
-    "sla_horas": 4
+    "sla_horas": 4,
+    "whatsapp": "523114957286",
+    "email": "lmvdmex@gmail.com"
   },
   "exclusiones": {
     "empresas": [],

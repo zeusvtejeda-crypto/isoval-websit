@@ -20,6 +20,6 @@ Reglas: prospecto sin correo con fuente/verificación queda en *investigación*;
 
 ## Pendiente para operar con correo real
 - `remitente` (nombre, cargo, correo) y `avisos` (canal, responsable) en `campaign_pilot.json` están en PENDIENTE: los borradores quedan bloqueados hasta definirlos.
-- Proveedor Gmail: hay conector Gmail (borradores, lectura de hilos, `reply`). Falta escribir el adaptador `GmailProvider` (`send/find_sent`) y el sondeo de bandeja con cursor; hoy solo existe `SimProvider`.
+- Puente Gmail: `bridge.py` (exporta borradores para Gmail `create_draft`, importa respuestas leídas con `get_thread`, avisos WhatsApp/correo). Envío real automático desde Python no existe: el envío lo hace el agente con el conector tras aprobación.
 - Automatización en segundo plano: este entorno no ejecuta tareas persistentes; programar `run_due` + sondeo de respuestas con cron o GitHub Actions cada 15–30 min.
 - Cumplimiento: confirmar con asesor el aviso de privacidad/baja aplicable (México, LFPDPPP) antes de enviar.
