@@ -1,0 +1,21 @@
+{
+  "id": "piloto-hospitalidad-riviera-2026-11",
+  "estado": "revision",
+  "negocio": {"nombre": "ISOVAL", "web": "https://isoval.com.mx",
+    "oferta": "Diseño arquitectónico y construcción integral con un solo equipo, presupuesto ejecutivo cerrado antes de obra y cronograma que se cumple.",
+    "prueba_aprobada": ["Casa Puertas del Sol: proyecto ejecutivo residencial de 256 m² en Xalisco, Nay.", "Portafolio de obra exterior en Riviera Nayarit (https://isoval.com.mx/#proyectos)"],
+    "zonas": ["Tepic", "Bahía de Banderas", "Riviera Nayarit", "Puerto Vallarta (bajo agenda)"]},
+  "segmento": {"descripcion": "Hoteles boutique, restaurantes/beach clubs y desarrolladores pequeños en Riviera Nayarit y Bahía de Banderas que anuncian ampliación, remodelación o apertura",
+    "industrias": ["hospitalidad", "restaurantes", "desarrollo inmobiliario"], "mercados": ["Riviera Nayarit", "Bahía de Banderas"],
+    "cargos": ["director", "gerente general", "propietario", "desarrollo"], "tamano": "pequeña-mediana",
+    "por_que": "Piloto único y concreto: obra comercial/exterior en zona activa, donde ISOVAL tiene portafolio y cobertura."},
+  "remitente": {"nombre": "PENDIENTE", "cargo": "PENDIENTE", "email": "PENDIENTE", "firma": "ISOVAL · Arquitectura y Construcción · Tepic, Nayarit · isoval.com.mx"},
+  "cta": "¿Le comparto una idea breve de cómo lo abordaríamos, o prefiere que se la envíe a quien lleve el proyecto?",
+  "baja_texto": "Si no desea recibir más mensajes de ISOVAL, responda «baja» y no volveremos a escribirle.",
+  "umbral": 7,
+  "secuencia": {"seguimiento1_dias_habiles": 3, "seguimiento2_dias_habiles": 5, "max_seguimientos": 2},
+  "envio": {"zona_horaria": "America/Mazatlan", "dias_habiles": [0,1,2,3,4], "ventana": ["09:00","17:00"], "limite_diario": 10, "festivos": ["2026-12-12","2026-12-25","2027-01-01"]},
+  "avisos": {"canal": "PENDIENTE (simulado: archivo)", "responsable": "PENDIENTE", "sla_horas": 4},
+  "exclusiones": {"empresas": [], "dominios": [], "sectores": []},
+  "hipotesis": "Mencionar la obra anunciada y ofrecer una idea breve generará más respuestas que un mensaje genérico de servicios; variable a probar después: asunto."
+}
