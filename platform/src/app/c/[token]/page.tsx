@@ -30,6 +30,8 @@ export default async function Page({ params }: { params: Promise<{ token: string
     {a?.trainerNotes && <section className="glass card"><h3>Nota de tu entrenador</h3><p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{a.trainerNotes}</p></section>}
     {routine && !expired && !notStarted && <section style={{ marginTop: "1rem" }}><h2>Tus entrenamientos</h2>
       <div className="grid">{routine.days.map((d) => (<Link key={d.id} href={`/c/${token}/w/${d.id}`} className="glass card ex-card"><div className="row between"><div><h3>{d.name}</h3><div className="small muted">{d.exercises.length} ejercicios · {d.exercises.reduce((n, e) => n + e.sets, 0)} series</div></div>{doneIds.has(d.id) ? <span className="badge ok">Hecho esta semana</span> : <span className="btn sm">Comenzar</span>}</div></Link>))}</div></section>}
+    {routine && notStarted && <section style={{ marginTop: "1rem" }}><h2>Vista previa de tu rutina</h2><p className="small muted">Podrás comenzar a registrar desde el {a!.startDate}.</p>
+      <div className="grid">{routine.days.map((d) => (<details key={d.id} className="glass card ex"><summary>{d.name} <span className="muted small">· {d.exercises.length} ejercicios</span></summary><ul style={{ margin: ".6rem 0 0", paddingLeft: "1.1rem" }}>{d.exercises.map((e) => <li key={e.id}>{e.exercise.name} — {e.sets}×{e.repsMin === e.repsMax ? e.repsMin : `${e.repsMin}-${e.repsMax}`}</li>)}</ul></details>))}</div></section>}
     {expired && <div className="notice" style={{ marginTop: "1rem" }}>Tu rutina terminó. Tu entrenador te asignará una nueva.</div>}
   </>);
 }
