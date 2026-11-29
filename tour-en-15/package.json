@@ -1,0 +1,13 @@
+{
+  "name": "tour-en-15",
+  "version": "1.0.0",
+  "description": "Convierte 4 fotos de una propiedad en un Reel vertical MP4 (H.264, 1080x1920, 15 s) con FFmpeg.",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "music": "node tools/make-music.js",
+    "test": "node test/e2e.js"
+  }
+}

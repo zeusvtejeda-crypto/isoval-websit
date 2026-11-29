@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e3b3c">
+<title>Tour en 15</title>
+<meta name="description" content="Convierte 4 fotos de una propiedad en un video vertical de 15 segundos listo para Reels.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e3b3c'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23f2a93b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">▶</span> Tour en 15</div>
+  <ol class="steps" aria-label="Pasos">
+    <li data-s="1" class="on"><b>1</b><span>Fotos</span></li>
+    <li data-s="2"><b>2</b><span>Personalizar</span></li>
+    <li data-s="3"><b>3</b><span>Video</span></li>
+  </ol>
+</header>
+
+<main>
+  <!-- PASO 1 -->
+  <section id="step1" class="step" aria-labelledby="h1">
+    <h1 id="h1">Sube las 4 fotos</h1>
+    <p class="lead">JPG, PNG o WebP. Cada espacio es una escena; usa ▲ ▼ para cambiar el orden.</p>
+    <ul id="slots" class="slots"></ul>
+  </section>
+
+  <!-- PASO 2 -->
+  <section id="step2" class="step" hidden aria-labelledby="h2">
+    <h1 id="h2">Personaliza</h1>
+    <div class="editor">
+      <div class="phone-col">
+        <div class="phone" id="phone">
+          <canvas id="preview" width="540" height="960" aria-label="Vista previa vertical de la escena"></canvas>
+          <div class="safe" id="safe" hidden><span>Zona segura de Reels</span></div>
+          <div class="chip" id="sceneChip"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="safeToggle"> Mostrar zona segura</label>
+      </div>
+      <div class="controls">
+        <div class="tabs" id="sceneTabs" role="tablist" aria-label="Escena a ajustar"></div>
+
+        <fieldset class="card">
+          <legend>Encuadre de esta foto</legend>
+          <div class="seg" id="modeSeg" role="radiogroup" aria-label="Modo de encuadre">
+            <button type="button" role="radio" data-mode="fill">Llenar pantalla</button>
+            <button type="button" role="radio" data-mode="fit">Foto completa</button>
+          </div>
+          <p class="hint" id="fitInfo"></p>
+          <label class="slider"><span id="axisLabel">Encuadre</span>
+            <input type="range" id="frame" min="0" max="100" value="50">
+            <small id="axisHint"><i>Izquierda</i><i>Derecha</i></small>
+          </label>
+          <button type="button" class="link" id="suggestFit" hidden>Mostrar completa con fondo desenfocado</button>
+          <p class="hint">También puedes arrastrar la vista previa.</p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Textos</legend>
+          <label class="field"><span>Nombre de la propiedad</span>
+            <input id="title" type="text" maxlength="60" placeholder="Tour de la propiedad" autocomplete="off"></label>
+          <label class="field"><span>Texto de cierre</span>
+            <input id="cta" type="text" maxlength="40" placeholder="Agenda tu visita" autocomplete="off"></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Audio</legend>
+          <div class="seg" id="musicSeg" role="radiogroup" aria-label="Audio">
+            <button type="button" role="radio" data-music="1">🎵 Música instrumental</button>
+            <button type="button" role="radio" data-music="0">🔇 Silencio</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASO 3 -->
+  <section id="step3" class="step" hidden aria-labelledby="h3">
+    <h1 id="h3">Tu video</h1>
+    <div class="result">
+      <div class="player" id="player">
+        <video id="video" playsinline controls loop preload="metadata" hidden></video>
+        <div class="prog" id="prog">
+          <div class="ring"><b id="pct">0%</b></div>
+          <p id="phase" aria-live="polite">Preparando…</p>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+        </div>
+      </div>
+      <div class="side">
+        <div id="errBox" class="err" role="alert" hidden>
+          <b>No se pudo generar el video</b>
+          <p id="errMsg"></p>
+        </div>
+        <dl class="facts" id="facts" hidden>
+          <div><dt>Duración</dt><dd id="fDur">—</dd></div>
+          <div><dt>Resolución</dt><dd id="fRes">—</dd></div>
+          <div><dt>Formato</dt><dd>MP4 · H.264</dd></div>
+          <div><dt>Tamaño</dt><dd id="fSize">—</dd></div>
+        </dl>
+        <a id="download" class="btn primary big" role="button" aria-disabled="true">⬇ Descargar MP4</a>
+        <button id="retry" class="btn big" type="button" hidden>↻ Reintentar</button>
+        <button id="again" class="btn ghost big" type="button" hidden>Editar y generar otra vez</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bar-actions" id="actions">
+  <button id="back" class="btn big" type="button" hidden>← Atrás</button>
+  <button id="next" class="btn primary big" type="button">Continuar →</button>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
