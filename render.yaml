@@ -1,0 +1,10 @@
+# Despliegue en Render: Dashboard → New → Blueprint → elige este repo y la rama.
+services:
+  - type: web
+    name: tour-en-15
+    runtime: docker
+    plan: starter            # 512 MB del plan gratis puede quedarse corto para renderizar 1080x1920
+    dockerfilePath: ./tour-en-15/Dockerfile
+    dockerContext: ./tour-en-15
+    healthCheckPath: /healthz
+    autoDeploy: true
