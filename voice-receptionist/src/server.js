@@ -39,8 +39,10 @@ export function buildApp(env = process.env, overrides = {}) {
   if (!token || token.length < 24) throw new Error('TOOLS_AUTH_TOKEN (>=24 chars) es obligatorio');
   const calendar = overrides.calendar || (live ? new GoogleCalendar(env) : new SimCalendar());
   const whatsapp = overrides.whatsapp || (live ? new CloudWhatsApp(env) : new SimWhatsApp());
-  const store = overrides.store || (env.UPSTASH_REDIS_REST_URL
-    ? new RedisStore({ url: env.UPSTASH_REDIS_REST_URL, token: env.UPSTASH_REDIS_REST_TOKEN })
+  const redisUrl = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL;
+  const redisToken = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN;
+  const store = overrides.store || (redisUrl
+    ? new RedisStore({ url: redisUrl, token: redisToken })
     : live ? (() => { throw new Error('MODE=live requiere UPSTASH_REDIS_REST_URL/TOKEN (estado y candado distribuido)'); })()
     : new Store(env.DATA_DIR || null));
   const log = overrides.log || ((evt, d = {}) => console.log(JSON.stringify({ t: new Date().toISOString(), evt, ...d })));
