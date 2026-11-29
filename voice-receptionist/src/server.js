@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { Store, KeyedMutex } from './store.js';
+import { Store, RedisStore } from './store.js';
 import { SimCalendar } from './calendar-sim.js';
 import { GoogleCalendar } from './calendar-google.js';
 import { SimWhatsApp, CloudWhatsApp, verifySignature } from './whatsapp.js';
@@ -39,9 +39,12 @@ export function buildApp(env = process.env, overrides = {}) {
   if (!token || token.length < 24) throw new Error('TOOLS_AUTH_TOKEN (>=24 chars) es obligatorio');
   const calendar = overrides.calendar || (live ? new GoogleCalendar(env) : new SimCalendar());
   const whatsapp = overrides.whatsapp || (live ? new CloudWhatsApp(env) : new SimWhatsApp());
-  const store = overrides.store || new Store(env.DATA_DIR || './data');
+  const store = overrides.store || (env.UPSTASH_REDIS_REST_URL
+    ? new RedisStore({ url: env.UPSTASH_REDIS_REST_URL, token: env.UPSTASH_REDIS_REST_TOKEN })
+    : live ? (() => { throw new Error('MODE=live requiere UPSTASH_REDIS_REST_URL/TOKEN (estado y candado distribuido)'); })()
+    : new Store(env.DATA_DIR || null));
   const log = overrides.log || ((evt, d = {}) => console.log(JSON.stringify({ t: new Date().toISOString(), evt, ...d })));
-  const svc = new BookingService({ cfg, calendar, whatsapp, store, mutex: new KeyedMutex(), log, verifyDelayMs: overrides.verifyDelayMs ?? 150 });
+  const svc = new BookingService({ cfg, calendar, whatsapp, store, log, verifyDelayMs: overrides.verifyDelayMs ?? 150 });
 
   const hits = new Map(); // límite simple: 120 req/min por IP
   const limited = (ip) => { const m = Math.floor(Date.now() / 60000); const k = ip + m; const c = (hits.get(k) || 0) + 1; hits.set(k, c); if (hits.size > 5000) hits.clear(); return c > 120; };
@@ -54,7 +57,7 @@ export function buildApp(env = process.env, overrides = {}) {
       return svc.sendConfirmation(b.booking_id);
     },
     check_human_availability: async () => humanAvailability(cfg),
-    take_message: async (b) => takeMessage(store, V.messageInput(b)),
+    take_message: async (b) => takeMessage({ store, whatsapp, ownerPhone: env.OWNER_NOTIFY_PHONE || null, log }, V.messageInput(b)),
     get_faq: async () => ({ faq: cfg.faq }),
   };
 
@@ -73,7 +76,7 @@ export function buildApp(env = process.env, overrides = {}) {
         const raw = await readBody(req, 256 * 1024);
         if (!verifySignature(raw, req.headers['x-hub-signature-256'], env.WHATSAPP_APP_SECRET)) return send(res, 401, { error: 'bad_signature' });
         const body = JSON.parse(raw.toString('utf8') || '{}');
-        for (const e of body.entry || []) for (const c of e.changes || []) for (const s of c.value?.statuses || []) svc.applyStatus(s.id, s.status);
+        for (const e of body.entry || []) for (const c of e.changes || []) for (const s of c.value?.statuses || []) await svc.applyStatus(s.id, s.status);
         return send(res, 200, { ok: true });
       }
       const m = url.pathname.match(/^\/tools\/([a-z_]+)$/);

@@ -16,11 +16,21 @@ export function humanAvailability(cfg, now = new Date()) {
     : { human_available: false, message: 'Fuera de horario de atención humana. Toma un mensaje con take_message y avisa que le devolverán la llamada en horario laboral.' };
 }
 
-export function takeMessage(store, input, now = new Date()) {
+const REASON = { out_of_hours: 'fuera de horario', unanswered_question: 'pregunta sin respuesta', callback_request: 'pide llamada', other: 'otro' };
+
+/** Guarda el mensaje (idempotente) y avisa al dueño por WhatsApp (plantilla aprobada; solo si hay destino). */
+export async function takeMessage({ store, whatsapp, ownerPhone, log = () => {} }, input, now = new Date()) {
   const id = 'msg_' + crypto.createHash('sha256').update(`${input.conversation_id}|${input.reason}|${input.message}`).digest('hex').slice(0, 12);
-  if (!store.data.messages.some((m) => m.id === id)) {
-    store.data.messages.push({ id, ...input, created_at: now.toISOString(), status: 'pending_callback' });
-    store.save();
+  const isNew = await store.addMessage({ id, ...input, created_at: now.toISOString(), status: 'pending_callback' });
+  let owner_notified = false;
+  if (isNew && ownerPhone) {
+    try {
+      await whatsapp.sendTemplate({
+        to: ownerPhone, template: process.env.WHATSAPP_OWNER_TEMPLATE || 'aviso_mensaje', bookingId: id,
+        params: [REASON[input.reason], input.name || 'sin nombre', input.contact_phone, input.message.slice(0, 300)],
+      });
+      owner_notified = true;
+    } catch (e) { log('owner_notify_failed', { code: e.code }); }
   }
-  return { status: 'saved', message_id: id };
+  return { status: 'saved', message_id: id, owner_notified };
 }

@@ -8,8 +8,8 @@ const bookingKey = (convId, serviceId, start) =>
   crypto.createHash('sha256').update(`${convId}|${serviceId}|${start.toISOString()}`).digest('hex');
 
 export class BookingService {
-  constructor({ cfg, calendar, whatsapp, store, mutex, log = () => {}, verifyDelayMs = 150 }) {
-    Object.assign(this, { cfg, calendar, whatsapp, store, mutex, log, verifyDelayMs });
+  constructor({ cfg, calendar, whatsapp, store, log = () => {}, verifyDelayMs = 150 }) {
+    Object.assign(this, { cfg, calendar, whatsapp, store, log, verifyDelayMs });
     this.inflight = new Map();
   }
 
@@ -22,11 +22,9 @@ export class BookingService {
   }
 
   /** Reserva idempotente. Solo status "confirmed" autoriza decir «quedó agendado». */
-  book(input) {
+  async book(input) {
     const key = bookingKey(input.conversation_id, input.service_id, input.start);
-    const existing = this.store.data.bookings[key];
-    if (existing?.status === 'confirmed') return Promise.resolve(this.#view(existing, true));
-    if (this.inflight.has(key)) return this.inflight.get(key); // reintento simultáneo: misma promesa
+    if (this.inflight.has(key)) return this.inflight.get(key); // reintento simultáneo en esta instancia
     const p = this.#book(key, input).finally(() => this.inflight.delete(key));
     this.inflight.set(key, p);
     return p;
@@ -36,9 +34,10 @@ export class BookingService {
     const { cfg } = this;
     const service = getService(cfg, input.service_id);
     const dayLock = localDate(input.start, cfg.timezone);
-    return this.mutex.run(dayLock, async () => {
-      // 1) ¿Un intento previo incierto sí se guardó?
-      const prior = this.store.data.bookings[key];
+    return this.store.lock('day:' + dayLock, async () => {
+      // 1) ¿Ya confirmada (reintento) o un intento previo incierto sí se guardó?
+      const prior = await this.store.getBooking(key);
+      if (prior?.status === 'confirmed') return this.#view(prior, true);
       if (prior?.status === 'uncertain') {
         const found = await this.#safeFind(key);
         if (found) return this.#confirm(key, prior, found);
@@ -84,7 +83,7 @@ export class BookingService {
       }
       if (!created) {
         rec.status = 'uncertain';
-        this.store.data.bookings[key] = rec; this.store.save();
+        await this.store.putBooking(rec);
         return { status: 'uncertain', retryable: true, message: 'No pude confirmar si la reserva se guardó. No digas que quedó agendado; ofrece tomar un mensaje o derivar.' };
       }
       return this.#confirm(key, rec, created);
@@ -98,9 +97,9 @@ export class BookingService {
     return null;
   }
 
-  #confirm(key, rec, ev) {
+  async #confirm(key, rec, ev) {
     rec.status = 'confirmed'; rec.event_id = ev.id;
-    this.store.data.bookings[key] = rec; this.store.save();
+    await this.store.putBooking(rec);
     this.log('booking_confirmed', { booking_id: rec.booking_id, phone: maskPhone(rec.contact_phone) });
     return this.#view(rec, false);
   }
@@ -126,12 +125,19 @@ export class BookingService {
 
   /** Una sola confirmación por reserva. Distingue aceptado por proveedor vs entregado. */
   async sendConfirmation(bookingId) {
-    const rec = Object.values(this.store.data.bookings).find((b) => b.booking_id === bookingId);
-    if (!rec || rec.status !== 'confirmed') return { status: 'not_found' };
-    if (!rec.whatsapp_to) return { status: 'not_requested' };
-    const n = rec.notification;
-    if (n.state !== 'not_sent') return { status: 'already_handled', whatsapp_state: n.state }; // nunca reenviar
-    n.state = 'sending'; n.attempted_at = new Date().toISOString(); this.store.save(); // reclamo atómico (sin await previo)
+    const found = await this.store.findBookingById(bookingId);
+    if (!found || found.status !== 'confirmed') return { status: 'not_found' };
+    if (!found.whatsapp_to) return { status: 'not_requested' };
+    // reclamo atómico bajo candado: solo un envío por reserva
+    const claim = await this.store.lock('wa:' + bookingId, async () => {
+      const cur = await this.store.getBooking(found.key);
+      if (cur.notification.state !== 'not_sent') return { rec: cur, already: true };
+      cur.notification.state = 'sending'; cur.notification.attempted_at = new Date().toISOString();
+      await this.store.putBooking(cur);
+      return { rec: cur, already: false };
+    });
+    const rec = claim.rec, n = rec.notification;
+    if (claim.already) return { status: 'already_handled', whatsapp_state: n.state }; // nunca reenviar
     const start = new Date(rec.start_utc), tz = this.cfg.timezone, service = getService(this.cfg, rec.service_id);
     try {
       const { messageId } = await this.whatsapp.sendTemplate({
@@ -139,24 +145,24 @@ export class BookingService {
         params: [this.cfg.name, service.name, spokenDate(start, tz), spokenTime(start, tz)],
       });
       n.state = 'accepted'; n.message_id = messageId; // aceptado por el proveedor, aún NO entregado
-      this.store.data.byWaId[messageId] = rec.key; this.store.save();
+      await this.store.putBooking(rec); await this.store.indexWa(messageId, rec.key);
       return { status: 'accepted', whatsapp_state: 'accepted', message: 'Aceptado por WhatsApp; la entrega no está garantizada. Confirma verbalmente igual.' };
     } catch (e) {
-      n.state = e.code === 'REJECTED' ? 'failed' : 'unknown'; n.error = e.code || 'ERR'; this.store.save();
+      n.state = e.code === 'REJECTED' ? 'failed' : 'unknown'; n.error = e.code || 'ERR'; await this.store.putBooking(rec);
       this.log('whatsapp_failed', { booking_id: rec.booking_id, code: e.code });
       return { status: 'failed', whatsapp_state: n.state, message: 'No se pudo enviar el WhatsApp. La reserva sigue vigente: confirma el horario de forma verbal.' };
     }
   }
 
   /** Estados de entrega del webhook de WhatsApp (sent/delivered/read/failed). */
-  applyStatus(messageId, status) {
-    const key = this.store.data.byWaId[messageId];
-    const rec = key && this.store.data.bookings[key];
+  async applyStatus(messageId, status) {
+    const key = await this.store.keyByWa(messageId);
+    const rec = key && (await this.store.getBooking(key));
     if (!rec) return false;
     const rank = { accepted: 1, sent: 2, delivered: 3, read: 4 };
     if (status === 'failed') rec.notification.state = 'failed';
     else if ((rank[status] || 0) > (rank[rec.notification.state] || 0)) rec.notification.state = status;
-    this.store.save();
+    await this.store.putBooking(rec);
     return true;
   }
 }

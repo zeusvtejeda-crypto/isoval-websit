@@ -24,12 +24,14 @@ curl -s localhost:8787/tools/check_availability -H "authorization: Bearer $TOKEN
   -H 'content-type: application/json' -d '{"service_id":"consulta_inicial"}'
 ```
 
-## Llamada de prueba real (cuando autorices)
-1. Despliega el backend en HTTPS (`MODE=sim` primero) y define `TOOLS_AUTH_TOKEN` en el gestor de secretos.
-2. `PUBLIC_BASE_URL=... ELEVENLABS_API_KEY=... ELEVENLABS_VOICE_ID=... HANDOFF_PHONE_E164=... npm run deploy:elevenlabs -- --apply`
-3. En ElevenLabs → agente → **Test AI agent** (sin teléfono): comprueba saludo, reserva y mensaje.
-4. Importa un número Twilio/SIP en ElevenLabs → asígnalo al agente y llama desde tu móvil. Mide primer audio con cronómetro/transcripción.
-5. Para producción: plantilla de WhatsApp aprobada (`confirmacion_cita`, 4 variables: negocio, servicio, fecha, hora), webhook `POST/GET /webhooks/whatsapp` en Meta, `MODE=live` con los tres interruptores.
+## Puesta en marcha (Vercel) — requiere tu autorización
+1. **Redis:** Vercel → Storage/Marketplace → Upstash Redis → copia `UPSTASH_REDIS_REST_URL/TOKEN` a las variables del proyecto (estado + candado entre instancias).
+2. **Proyecto Vercel** con *Root Directory* = `voice-receptionist`. Variables: `TOOLS_AUTH_TOKEN` (`openssl rand -hex 24`), `MODE=sim` al inicio, `OWNER_NOTIFY_PHONE`, `UPSTASH_*`.
+3. **ElevenLabs → plataforma ElevenAgents.** `PUBLIC_BASE_URL=https://<tu-dominio> ELEVENLABS_API_KEY=… ELEVENLABS_VOICE_ID=… npm run deploy:elevenlabs -- --apply`. Prueba primero con *Test AI agent* (sin teléfono).
+4. **Número:** `311 394 7286` no está registrado en ningún proveedor. Opción práctica: comprar un número en Twilio (México), importarlo en ElevenAgents → Phone numbers, y activar en tu línea el **desvío de llamadas** (por no contestar / ocupado) hacia ese número.
+5. **Google Calendar (`zeusvtejeda@gmail.com`):** crea credenciales OAuth en Google Cloud (API Calendar), autoriza esa cuenta una vez para obtener `GOOGLE_REFRESH_TOKEN`. El agente verá TODOS los eventos de ese calendario como ocupados.
+6. **WhatsApp:** número en Meta + 2 plantillas aprobadas: `confirmacion_cita` (negocio, servicio, fecha, hora) y `aviso_mensaje` (motivo, nombre, teléfono, mensaje). Webhook `GET/POST /webhooks/whatsapp`.
+7. Solo entonces: `MODE=live`, `ENABLE_REAL_CALENDAR=true`, `ENABLE_REAL_WHATSAPP=true`.
 
 ## Garantías implementadas
 - Auth `Bearer` (comparación en tiempo constante), JSON ≤16 KB, validación estricta, rate-limit, webhook WhatsApp con firma HMAC.
@@ -39,6 +41,7 @@ curl -s localhost:8787/tools/check_availability -H "authorization: Bearer $TOKEN
 - Grabación desactivada (`record_voice:false`, retención 30 días); solo se guarda nombre, teléfono, servicio y hora.
 
 ## Límites conocidos
-- Candado por día es **por proceso**: ejecutar UNA instancia, o añadir bloqueo distribuido (Redis) antes de escalar.
+- Con `UPSTASH_REDIS_REST_URL` el candado es distribuido (probado con un Upstash simulado, no con el real). Sin Redis (solo local) es por proceso.
 - `notification.state=unknown` (timeout de WhatsApp) requiere revisión manual: puede haberse enviado.
-- Los mensajes (`take_message`) se guardan en `data/state.json`; **falta** avisar al equipo (email/WhatsApp interno) — no se activó ningún envío.
+- `take_message` guarda el mensaje y avisa al dueño por WhatsApp (`OWNER_NOTIFY_PHONE`), solo en `MODE=live`. "Llamarte" no está implementado.
+- `api/index.js` asume que Vercel no consume el cuerpo antes de la firma del webhook: sin validar en Vercel.
