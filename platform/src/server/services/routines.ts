@@ -12,6 +12,7 @@ export const routineInput = z.object({
   origin: z.enum(["manual", "ai", "rules"]).default("manual"),
   days: z.array(z.object({
     name: z.string().trim().min(1).max(80),
+    note: z.string().max(2000).default(""),
     exercises: z.array(z.object({
       exerciseId: z.string().uuid(),
       sets: z.number().int().min(1).max(12),
@@ -34,7 +35,7 @@ async function assertExercisesVisible(ctx: Ctx, ids: string[]) {
 
 async function insertDays(routineId: string, days: RoutineInput["days"]) {
   for (const [di, d] of days.entries()) {
-    const [day] = await db.insert(s.routineDays).values({ routineId, position: di, name: d.name }).returning({ id: s.routineDays.id });
+    const [day] = await db.insert(s.routineDays).values({ routineId, position: di, name: d.name, note: d.note }).returning({ id: s.routineDays.id });
     await db.insert(s.routineExercises).values(d.exercises.map((e, ei) => ({ dayId: day!.id, position: ei, ...e })));
   }
 }
@@ -89,7 +90,7 @@ export async function assignRoutine(ctx: Ctx, input: { clientId: string; routine
   const src = await getRoutine(ctx, input.routineId);
   const copy = await createRoutine(ctx, {
     name: src.name, description: src.description, origin: src.origin,
-    days: src.days.map((d) => ({ name: d.name, exercises: d.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSec: e.restSec, tempo: e.tempo, notes: e.notes })) })),
+    days: src.days.map((d) => ({ name: d.name, note: d.note, exercises: d.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSec: e.restSec, tempo: e.tempo, notes: e.notes })) })),
   }, "assigned");
   // Una sola asignación activa por cliente: la anterior se cancela (queda en el historial).
   await db.update(s.assignments).set({ status: "cancelled" }).where(and(eq(s.assignments.clientId, input.clientId), eq(s.assignments.status, "active")));

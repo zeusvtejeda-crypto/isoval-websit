@@ -20,8 +20,8 @@ export default async function Page({ params }: { params: Promise<{ token: string
     const [last] = await db.select({ w: s.setLogs.weightKg, r: s.setLogs.reps }).from(s.setLogs).innerJoin(s.workoutSessions, eq(s.workoutSessions.id, s.setLogs.sessionId)).where(and(eq(s.workoutSessions.clientId, c.id), eq(s.setLogs.exerciseId, e.exerciseId))).orderBy(desc(s.setLogs.loggedAt)).limit(1);
     const x = e.exercise;
     exs.push({ id: e.id, sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSec: e.restSec, notes: e.notes, tempo: e.tempo, last: last ? { weightKg: Number(last.w), reps: last.r } : null,
-      exercise: { name: x.name, muscleGroup: x.muscleGroup, primaryMuscles: x.primaryMuscles, secondaryMuscles: x.secondaryMuscles, equipment: x.equipment, startPosition: x.startPosition, execution: x.execution, movementPath: x.movementPath, endPosition: x.endPosition, commonErrors: x.commonErrors, tips: x.tips, animation: (x.animation as AnimationSpec | null) } });
+      exercise: { name: x.name, muscleGroup: x.muscleGroup, primaryMuscles: x.primaryMuscles, secondaryMuscles: x.secondaryMuscles, equipment: x.equipment, startPosition: x.startPosition, execution: x.execution, movementPath: x.movementPath, endPosition: x.endPosition, commonErrors: x.commonErrors, tips: x.tips, animation: (x.animation as AnimationSpec | null), images: x.images } });
   }
-  return <WorkoutPlayer token={token} dayId={dayId} dayName={day.name} exercises={exs}
+  return <WorkoutPlayer token={token} dayId={dayId} dayName={day.name} dayNote={day.note} exercises={exs}
     init={{ sessionId: open?.id ?? null, sets: (st?.sets ?? []).map((x) => ({ routineExerciseId: x.routineExerciseId, setNumber: x.setNumber, weightKg: Number(x.weightKg), reps: x.reps })), done: st?.done ?? [] }} />;
 }

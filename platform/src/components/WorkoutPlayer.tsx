@@ -2,14 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import ExerciseViewer from "./ExerciseViewer";
+import ExerciseImages from "./ExerciseImages";
 import ExerciseInfo, { type ExInfo } from "./ExerciseInfo";
 import type { AnimationSpec } from "@/domain/animation";
 
-export type PEx = { id: string; sets: number; repsMin: number; repsMax: number; restSec: number; notes: string; tempo: string; exercise: ExInfo & { animation: AnimationSpec | null }; last: { weightKg: number; reps: number } | null };
+export type PEx = { id: string; sets: number; repsMin: number; repsMax: number; restSec: number; notes: string; tempo: string; exercise: ExInfo & { animation: AnimationSpec | null; images: string[] }; last: { weightKg: number; reps: number } | null };
 type SetVal = { weightKg: string; reps: string; done: boolean };
 type Init = { sessionId: string | null; sets: { routineExerciseId: string; setNumber: number; weightKg: number; reps: number }[]; done: string[] };
 
-export default function WorkoutPlayer({ token, dayId, dayName, exercises, init }: { token: string; dayId: string; dayName: string; exercises: PEx[]; init: Init }) {
+export default function WorkoutPlayer({ token, dayId, dayName, dayNote = "", exercises, init }: { token: string; dayId: string; dayName: string; dayNote?: string; exercises: PEx[]; init: Init }) {
   const router = useRouter();
   const [sid, setSid] = useState<string | null>(init.sessionId);
   const [vals, setVals] = useState<Record<string, SetVal[]>>(() => Object.fromEntries(exercises.map((e) => [e.id, Array.from({ length: e.sets }, (_, i) => {
@@ -62,11 +63,13 @@ export default function WorkoutPlayer({ token, dayId, dayName, exercises, init }
   return (<>
     <div className="row between"><h1>{dayName}</h1><span className="badge">{doneN}/{total} series</span></div>
     <div className="bar" style={{ margin: ".5rem 0 1rem" }}><i style={{ width: `${(doneN / Math.max(1, total)) * 100}%` }} /></div>
+    {dayNote && <section className="glass card"><h3>Nota del entrenador</h3><p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{dayNote}</p></section>}
     {err && <div className="notice err" role="alert">{err}</div>}
     {exercises.map((e) => (<section key={e.id} className="glass card">
       <div className="row between"><h2 style={{ margin: 0 }}>{e.exercise.name}</h2>{exDone.has(e.id) && <span className="badge ok">✓ Completo</span>}</div>
       <div className="small muted">{e.sets} series · {e.repsMin === e.repsMax ? e.repsMin : `${e.repsMin}-${e.repsMax}`} reps · descanso {e.restSec}s{e.tempo ? ` · tempo ${e.tempo}` : ""}{e.last ? ` · última vez ${e.last.weightKg} kg × ${e.last.reps}` : ""}</div>
       {e.notes && <div className="notice" style={{ margin: ".6rem 0 0" }}>📝 {e.notes}</div>}
+      {!e.exercise.animation && e.exercise.images.length > 0 && <div style={{ maxWidth: 260, margin: ".7rem 0 0" }}><ExerciseImages images={e.exercise.images} name={e.exercise.name} /></div>}
       <div style={{ margin: ".8rem 0 .3rem" }} className="small muted set-row"><span /><span>Peso (kg)</span><span>Reps</span><span /></div>
       {vals[e.id]!.map((v, i) => (<div key={i} className={`set-row ${v.done ? "done" : ""}`}><span className="n">{i + 1}</span>
         <input aria-label={`Peso serie ${i + 1}`} inputMode="decimal" value={v.weightKg} disabled={v.done} onChange={(x) => setVals({ ...vals, [e.id]: vals[e.id]!.map((s, j) => j === i ? { ...s, weightKg: x.target.value } : s) })} />
@@ -74,7 +77,7 @@ export default function WorkoutPlayer({ token, dayId, dayName, exercises, init }
         <button className={`chk ${v.done ? "on" : ""}`} aria-label={v.done ? `Deshacer serie ${i + 1}` : `Completar serie ${i + 1}`} aria-pressed={v.done} onClick={() => toggleSet(e, i)}>✓</button></div>))}
       <div className="row" style={{ marginTop: ".6rem" }}><button className="btn ghost sm" onClick={() => setOpen(open === e.id ? null : e.id)}>{open === e.id ? "Ocultar técnica" : "Ver técnica 3D"}</button>
         <button className="btn ghost sm" onClick={() => startRest(e.restSec)}>⏱ Descanso {e.restSec}s</button></div>
-      {open === e.id && <div style={{ marginTop: ".8rem" }}>{e.exercise.animation && <ExerciseViewer spec={e.exercise.animation} name={e.exercise.name} />}<div style={{ marginTop: ".8rem" }}><ExerciseInfo e={e.exercise} /></div></div>}
+      {open === e.id && <div style={{ marginTop: ".8rem" }}>{e.exercise.animation ? <ExerciseViewer spec={e.exercise.animation} name={e.exercise.name} /> : <ExerciseImages images={e.exercise.images} name={e.exercise.name} />}<div style={{ marginTop: ".8rem" }}><ExerciseInfo e={e.exercise} /></div></div>}
     </section>))}
     <button className="btn" style={{ width: "100%", marginTop: "1rem" }} onClick={() => { if (doneN < total && !confirm(`Te faltan ${total - doneN} series. ¿Terminar de todos modos?`)) return; void finish(); }}>Terminar entrenamiento</button>
     {rest && <div className="timer glass" role="timer" aria-live="off"><span>⏱ {String(Math.floor(rest.left / 60)).padStart(2, "0")}:{String(rest.left % 60).padStart(2, "0")}</span><button className="btn ghost sm" onClick={() => startRest(rest.left + 15)}>+15s</button><button className="btn ghost sm" onClick={() => { if (tick.current) clearInterval(tick.current); try { localStorage.removeItem(KEY); } catch { /* */ } setRest(null); }}>Saltar</button></div>}

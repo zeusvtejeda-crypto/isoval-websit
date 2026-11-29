@@ -109,6 +109,8 @@ export const exercises = pgTable("exercises", {
   tips: jsonb("tips").$type<string[]>().notNull(),
   /** AnimationSpec (ver src/domain/animation.ts). null = aún sin animación. */
   animation: jsonb("animation"),
+  /** Imágenes ilustrativas (rutas /ex/... o URLs). Se muestran alternadas como animación simple. */
+  images: jsonb("images").$type<string[]>().notNull().default([]),
   /** Una persona (entrenador) debe revisar la técnica antes de marcarla 'reviewed'. */
   reviewStatus: text("review_status", { enum: ["draft", "reviewed"] }).notNull().default("draft"),
   reviewedBy: uuid("reviewed_by").references(() => users.id),
@@ -131,6 +133,8 @@ export const routineDays = pgTable("routine_days", {
   routineId: uuid("routine_id").notNull().references(() => routines.id, { onDelete: "cascade" }),
   position: integer("position").notNull(),
   name: text("name").notNull(),
+  /** Nota del entrenador para todo el día (visible para el cliente). */
+  note: text("note").notNull().default(""),
 });
 
 export const routineExercises = pgTable("routine_exercises", {

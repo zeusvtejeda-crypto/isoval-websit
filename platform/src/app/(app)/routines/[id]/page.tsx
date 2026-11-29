@@ -11,5 +11,5 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const lib = await listExercises(ctx);
   return (<><h1>{r.name}</h1><p className="muted small">Editar una plantilla no cambia las rutinas ya asignadas (son copias congeladas).</p>
     <RoutineBuilder routineId={id} clients={[]} library={lib.map((e) => ({ id: e.id, slug: e.slug, name: e.name, muscleGroup: e.muscleGroup }))}
-      initial={{ name: r.name, description: r.description, days: r.days.map((d) => ({ name: d.name, exercises: d.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSec: e.restSec, tempo: e.tempo, notes: e.notes })) })) }} /></>);
+      initial={{ name: r.name, description: r.description, days: r.days.map((d) => ({ name: d.name, note: d.note, exercises: d.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSec: e.restSec, tempo: e.tempo, notes: e.notes })) })) }} /></>);
 }

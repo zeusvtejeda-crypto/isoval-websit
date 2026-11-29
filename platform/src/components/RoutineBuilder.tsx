@@ -5,7 +5,7 @@ import { acceptProposalAction, discardProposalAction, generateProposalAction, sa
 
 type Ex = { id: string; slug: string; name: string; muscleGroup: string };
 type Item = { exerciseId: string; sets: number; repsMin: number; repsMax: number; restSec: number; tempo: string; notes: string };
-type Day = { name: string; exercises: Item[] };
+type Day = { name: string; note?: string; exercises: Item[] };
 type Init = { name: string; description: string; days: Day[] };
 const blank = (e: Ex): Item => ({ exerciseId: e.id, sets: 3, repsMin: 8, repsMax: 12, restSec: 90, tempo: "", notes: "" });
 
@@ -27,7 +27,7 @@ export default function RoutineBuilder({ library, clients, routineId, initial }:
     setMsg(null); const res = await generateProposalAction({ prompt, clientId: clientId || undefined });
     if (!res.ok) { setMsg({ ok: false, text: res.error }); return; }
     const p = res.data.proposal;
-    setR({ name: p.name, description: p.description, days: p.days.map((d) => ({ name: d.name, exercises: d.exercises.map((e) => ({ exerciseId: bySlug.get(e.slug)?.id ?? "", sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSec: e.restSec, tempo: "", notes: e.notes })).filter((e) => e.exerciseId) })) });
+    setR({ name: p.name, description: p.description, days: p.days.map((d) => ({ name: d.name, note: "", exercises: d.exercises.map((e) => ({ exerciseId: bySlug.get(e.slug)?.id ?? "", sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSec: e.restSec, tempo: "", notes: e.notes })).filter((e) => e.exerciseId) })) });
     setProv({ id: res.data.id, provider: res.data.provider, isModel: res.data.isModel, rationale: p.rationale, warnings: p.warnings });
   });
   const save = () => start(async () => {
@@ -58,6 +58,7 @@ export default function RoutineBuilder({ library, clients, routineId, initial }:
       {r.days.map((d, di) => (<div key={di} className="glass card" style={{ background: "var(--glass-strong)" }}>
         <div className="row between"><input aria-label="Nombre del día" value={d.name} onChange={(e) => setR({ ...r, days: r.days.map((x, i) => i === di ? { ...x, name: e.target.value } : x) })} style={{ maxWidth: 320, fontWeight: 700 }} />
           <button className="btn ghost sm" onClick={() => setR({ ...r, days: r.days.filter((_, i) => i !== di) })} disabled={r.days.length === 1}>Quitar día</button></div>
+        <div className="field" style={{ marginTop: ".6rem" }}><label>Nota del día (la ve el cliente)</label><textarea value={d.note ?? ""} maxLength={2000} onChange={(e) => setR({ ...r, days: r.days.map((x, i) => i === di ? { ...x, note: e.target.value } : x) })} /></div>
         {d.exercises.map((e, ei) => (<div key={ei} style={{ padding: ".7rem 0", borderTop: "1px solid var(--line)" }}>
           <div className="row between"><b>{byId.get(e.exerciseId)?.name ?? "?"}</b><span className="row"><button className="icon-btn" aria-label="Subir" onClick={() => move(di, ei, -1)}>↑</button><button className="icon-btn" aria-label="Bajar" onClick={() => move(di, ei, 1)}>↓</button><button className="icon-btn" aria-label="Quitar ejercicio" onClick={() => setR({ ...r, days: r.days.map((x, i) => i === di ? { ...x, exercises: x.exercises.filter((_, j) => j !== ei) } : x) })}>✕</button></span></div>
           <div className="row" style={{ marginTop: ".4rem" }}>
