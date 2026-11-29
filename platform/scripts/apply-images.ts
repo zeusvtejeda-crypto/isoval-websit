@@ -1,14 +1,14 @@
 export {};
 // Asigna ilustraciones a los ejercicios (global o del gimnasio) por nombre. Idempotente; no contiene datos de clientes.
-const { eq } = await import("drizzle-orm");
+const { eq, and, sql } = await import("drizzle-orm");
 const { db, pool, schema: s } = await import("../src/db/client");
 const { EXERCISE_IMAGE_IDS } = await import("../src/data/exercise-images");
 const { existsSync } = await import("node:fs");
-const { and, isNull } = await import("drizzle-orm");
+const { isNull } = await import("drizzle-orm");
 const { EXERCISE_SEEDS } = await import("../src/data/exercises");
 let n = 0;
 for (const [name, id] of Object.entries(EXERCISE_IMAGE_IDS)) {
-  const r = await db.update(s.exercises).set({ images: [`/ex/${id}-0.jpg`, `/ex/${id}-1.jpg`] }).where(eq(s.exercises.name, name)).returning({ id: s.exercises.id });
+  const r = await db.update(s.exercises).set({ images: [`/ex/${id}-0.jpg`, `/ex/${id}-1.jpg`] }).where(and(eq(s.exercises.name, name), sql`not (${s.exercises.images}::text like '%/gif/%')`)).returning({ id: s.exercises.id });
   n += r.length;
 }
 // Animaciones 3D propias: GIF exportado + (para ejercicios del gimnasio con texto pendiente) técnica y animación de la biblioteca.
