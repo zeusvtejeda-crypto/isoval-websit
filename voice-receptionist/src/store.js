@@ -35,6 +35,9 @@ export class Store {
     fs.writeFileSync(tmp, JSON.stringify(this.data), { mode: 0o600 });
     fs.renameSync(tmp, this.file);
   }
+  async setupClaim(name) { this.data.setup ??= {}; if (this.data.setup[name]) return false; this.data.setup[name] = { state: 'running' }; this.#save(); return true; }
+  async setupGet(name) { return this.data.setup?.[name] || null; }
+  async setupPut(name, v) { this.data.setup ??= {}; if (v === null) delete this.data.setup[name]; else this.data.setup[name] = v; this.#save(); }
   async getBooking(key) { return this.data.bookings[key] || null; }
   async putBooking(rec) { this.data.bookings[rec.key] = rec; this.#save(); }
   async findBookingById(id) { return Object.values(this.data.bookings).find((b) => b.booking_id === id) || null; }
@@ -59,6 +62,9 @@ export class RedisStore {
     if (!r.ok || j.error) throw new Error('redis ' + (j.error || r.status));
     return j.result;
   }
+  async setupClaim(name) { return (await this.#cmd('SET', `${this.p}setup:${name}`, JSON.stringify({ state: 'running' }), 'NX', 'EX', 120)) === 'OK'; }
+  async setupGet(name) { const v = await this.#cmd('GET', `${this.p}setup:${name}`); return v ? JSON.parse(v) : null; }
+  async setupPut(name, v) { if (v === null) await this.#cmd('DEL', `${this.p}setup:${name}`); else await this.#cmd('SET', `${this.p}setup:${name}`, JSON.stringify(v)); }
   async getBooking(key) { const v = await this.#cmd('GET', `${this.p}bk:${key}`); return v ? JSON.parse(v) : null; }
   async putBooking(rec) {
     const ttl = 60 * 60 * 24 * 90; // retención: 90 días

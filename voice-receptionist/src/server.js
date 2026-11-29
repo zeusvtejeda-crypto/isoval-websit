@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { Store, RedisStore } from './store.js';
+import { createAgent as defaultCreateAgent } from './elevenlabs-agent.js';
 import { SimCalendar } from './calendar-sim.js';
 import { GoogleCalendar } from './calendar-google.js';
 import { SimWhatsApp, CloudWhatsApp, verifySignature } from './whatsapp.js';
@@ -80,6 +81,22 @@ export function buildApp(env = process.env, overrides = {}) {
         const body = JSON.parse(raw.toString('utf8') || '{}');
         for (const e of body.entry || []) for (const c of e.changes || []) for (const s of c.value?.statuses || []) await svc.applyStatus(s.id, s.status);
         return send(res, 200, { ok: true });
+      }
+      // Alta única del agente en ElevenLabs con las claves del propio servidor. Tras el primer éxito queda cerrada.
+      if (url.pathname === '/setup/elevenlabs') {
+        if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+        if (limited(req.socket.remoteAddress || '?')) return send(res, 429, { error: 'rate_limited' });
+        const prev = await store.setupGet('elevenlabs');
+        if (prev?.state === 'done') return send(res, 200, { already: true, agent_id: prev.agent_id });
+        if (!(await store.setupClaim('elevenlabs'))) return send(res, 409, { error: 'in_progress' });
+        try {
+          const out = await (overrides.createAgent || defaultCreateAgent)({ ...env, PUBLIC_BASE_URL: env.PUBLIC_BASE_URL || `https://${req.headers.host}` });
+          await store.setupPut('elevenlabs', { state: 'done', agent_id: out.agent_id, at: new Date().toISOString() });
+          return send(res, 201, { created: true, agent_id: out.agent_id });
+        } catch (e) {
+          await store.setupPut('elevenlabs', null);
+          return send(res, 502, { error: 'elevenlabs', detail: e.message });
+        }
       }
       const m = url.pathname.match(/^\/tools\/([a-z_]+)$/);
       if (!m || !tools[m[1]]) return send(res, 404, { error: 'not_found' });
