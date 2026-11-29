@@ -7,6 +7,8 @@ import { z } from "zod";
 import { AnimationSpec, Keyframe, L, animationSchema, solvePose } from "@/domain/animation";
 
 type SeedIn = {
+  /** Nombres con los que este ejercicio aparece en rutinas importadas (para enlazar texto técnico y animación). */
+  matchNames?: string[];
   slug: string; name: string; muscleGroup: string; primaryMuscles: string[]; secondaryMuscles: string[]; equipment: string;
   startPosition: string; execution: string; movementPath: string; endPosition: string; commonErrors: string[]; tips: string[];
   animation: z.input<typeof animationSchema>;
@@ -21,6 +23,12 @@ const base = { version: 1 as const, durationMs: 4000 };
 function withHandOnShoulder(anchor: AnimationSpec["anchor"], k: Keyframe, dx: number, dy: number, side: 1 | -1 = 1): Keyframe {
   const p = solvePose(anchor, k);
   return { ...k, hand: { x: p.shoulder.x + dx, y: p.shoulder.y + dy, side } };
+}
+
+/** Barra sobre la cadera: la mano va a la cadera (agarre de hip thrust). */
+function withHandOnHip(k: Keyframe): Keyframe {
+  const p = solvePose(ankleAnchor, k);
+  return { ...k, hand: { x: p.hip.x + 0.02, y: p.hip.y + 0.1, side: 1 } };
 }
 
 const squat: SeedIn = {
@@ -204,4 +212,73 @@ const pushup: SeedIn = {
   },
 };
 
-export const EXERCISE_SEEDS: ExerciseSeed[] = [squat, deadlift, press, bench, curl, row, pullup, pushup].map((e) => ({ ...e, animation: animationSchema.parse(e.animation) }));
+
+const hipThrust: SeedIn = {
+  slug: "hip-thrust-barra", matchNames: ["Hip Thrust con Barra", "Hip Thrust en Máquina Smith"], name: "Hip thrust con barra", muscleGroup: "Glúteos",
+  primaryMuscles: ["Glúteo mayor"], secondaryMuscles: ["Isquiotibiales", "Aductores", "Cuádriceps", "Core"], equipment: "Barra y banco",
+  startPosition: "Espalda alta apoyada en el borde de un banco, rodillas flexionadas ~90° arriba, pies a la anchura de la cadera con las espinillas casi verticales. Barra sobre la cadera (con protección), manos sujetándola. Mentón ligeramente recogido.",
+  execution: "Empuja el piso con todo el pie y sube la cadera hasta alinear rodillas, cadera y hombros, apretando los glúteos arriba 1 segundo. Baja controlado sin apoyar del todo la cadera y repite.",
+  movementPath: "La cadera sube y baja en vertical; la barra viaja con ella. La espalda alta permanece fija sobre el banco.",
+  endPosition: "Cadera extendida (línea recta de rodillas a hombros), glúteos contraídos, costillas abajo, sin arquear la zona lumbar.",
+  commonErrors: ["Hiperextender la zona lumbar al final", "Pies demasiado lejos o cerca (la tensión pasa a isquios o cuádriceps)", "Despegar los talones", "Dejar caer la cadera sin control"],
+  tips: ["Mirada al frente y mentón recogido", "Rodillas siguen la línea de los pies", "Usa almohadilla para la barra"],
+  animation: { ...base, anchor: ankleAnchor, views: ["side", "oblique", "front"], props: [{ type: "bench", x: -0.62, y: 0.43, length: 1.1 }, { type: "barbell", plates: 1 }], checks: { feetGrounded: true, barOverMidfoot: false, skipElbowRom: false },
+    keyframes: [
+      withHandOnHip(K(0, 12, -118, -60)), withHandOnHip(K(0.2, 8, -104, -70)), withHandOnHip(K(0.42, 3, -88, -88)), withHandOnHip(K(0.55, 3, -88, -88)), withHandOnHip(K(0.78, 8, -104, -70)),
+    ] },
+};
+
+const rdl: SeedIn = {
+  slug: "peso-muerto-rumano", matchNames: ["Peso Muerto Rumano con Barra", "Peso Muerto Rumano con Mancuernas"], name: "Peso muerto rumano", muscleGroup: "Piernas",
+  primaryMuscles: ["Isquiotibiales", "Glúteo mayor"], secondaryMuscles: ["Erectores espinales", "Aductores", "Antebrazos"], equipment: "Barra o mancuernas",
+  startPosition: "De pie con la barra (o mancuernas) a la altura de los muslos, pies a la anchura de la cadera, rodillas ligeramente flexionadas, hombros atrás y espalda neutra.",
+  execution: "Lleva la cadera hacia atrás como si cerraras una puerta con los glúteos, dejando que el tronco se incline mientras la barra baja pegada a los muslos y espinillas. Baja hasta sentir el estiramiento de los isquiotibiales con la espalda neutra y sube empujando la cadera al frente.",
+  movementPath: "La barra desciende pegada a las piernas en línea vertical sobre el medio pie; las rodillas casi no cambian de ángulo.",
+  endPosition: "De pie, cadera extendida y glúteos contraídos, sin inclinarse hacia atrás.",
+  commonErrors: ["Redondear la espalda", "Doblar demasiado las rodillas (se convierte en peso muerto convencional)", "Separar la barra de las piernas", "Bajar más allá de donde mantienes la espalda neutra"],
+  tips: ["Mirada al piso unos metros adelante", "El rango lo marca tu flexibilidad de isquiotibiales", "Aprieta los glúteos al subir"],
+  animation: { ...base, anchor: ankleAnchor, views: ["side", "oblique"], props: [{ type: "barbell", plates: 1 }], checks: { feetGrounded: true, barOverMidfoot: true, skipElbowRom: false },
+    keyframes: [K(0, 2, 2, 0, { arm: { ua: 183, fa: 183 } }), K(0.2, 1, -16, 20, { arm: { ua: 183, fa: 183 } }), K(0.42, 0, -35, 40, { arm: { ua: 183, fa: 183 } }), K(0.55, 0, -35, 40, { arm: { ua: 183, fa: 183 } }), K(0.78, 1, -16, 20, { arm: { ua: 183, fa: 183 } })] },
+};
+
+const seatAnchor = { joint: "hip" as const, x: 0, y: 0.51 };
+const pulldown: SeedIn = {
+  slug: "jalon-al-pecho", matchNames: ["Jalón al Pecho en Polea"], name: "Jalón al pecho en polea", muscleGroup: "Espalda",
+  primaryMuscles: ["Dorsal ancho", "Redondo mayor"], secondaryMuscles: ["Bíceps", "Braquial", "Romboides", "Trapecio inferior"], equipment: "Polea alta",
+  startPosition: "Sentado con los muslos bajo las almohadillas, pies firmes, agarre prono algo más ancho que los hombros, brazos extendidos, escápulas activas y pecho alto.",
+  execution: "Baja las escápulas y tira de la barra hacia la parte alta del pecho llevando los codos hacia abajo y ligeramente atrás. Controla el regreso hasta estirar los brazos sin perder la posición de hombros.",
+  movementPath: "La barra baja en línea casi vertical frente al rostro hasta la clavícula; los codos describen un arco hacia las costillas.",
+  endPosition: "Barra a la altura de la clavícula, codos junto al torso, escápulas deprimidas, pecho abierto.",
+  commonErrors: ["Inclinar mucho el tronco hacia atrás y balancearse", "Tirar con los bíceps y encoger los hombros", "Bajar la barra detrás de la nuca", "Soltar el peso de golpe arriba"],
+  tips: ["Piensa en llevar los codos al bolsillo", "Inclinación leve del tronco (~10°)", "Pausa de 1 segundo abajo"],
+  animation: { ...base, anchor: seatAnchor, views: ["side", "oblique", "front"], props: [{ type: "seat", x: 0, y: 0.45 }, { type: "cable", x: 0.12, y: 2.2 }], checks: { feetGrounded: true, barOverMidfoot: false, skipElbowRom: false },
+    keyframes: [K(0, 0, -90, -8, { hand: { x: 0.12, y: 1.58, side: 1 } }), K(0.25, 0, -90, -10, { hand: { x: 0.12, y: 1.36, side: 1 } }), K(0.45, 0, -90, -14, { hand: { x: 0.08, y: 1.13, side: 1 } }), K(0.55, 0, -90, -14, { hand: { x: 0.08, y: 1.13, side: 1 } }), K(0.8, 0, -90, -10, { hand: { x: 0.12, y: 1.4, side: 1 } })] },
+};
+
+const legExt: SeedIn = {
+  slug: "extension-de-piernas", matchNames: ["Extensión de Piernas en Máquina"], name: "Extensión de piernas en máquina", muscleGroup: "Piernas",
+  primaryMuscles: ["Cuádriceps"], secondaryMuscles: [], equipment: "Máquina",
+  startPosition: "Sentado con la espalda pegada al respaldo, rodilla alineada con el eje de la máquina, rodillo sobre la parte baja de las espinillas, manos en los asideros.",
+  execution: "Extiende las rodillas hasta casi bloquearlas, aprieta el cuádriceps 1 segundo y baja controlado en 2–3 segundos sin dejar caer el peso.",
+  movementPath: "La pierna describe un arco de ~90° alrededor del eje de la rodilla.",
+  endPosition: "Rodillas casi extendidas, cuádriceps contraído, cadera pegada al asiento.",
+  commonErrors: ["Despegar la cadera del asiento", "Impulsar con rebote", "Bloquear la rodilla con fuerza", "Usar un peso excesivo y acortar el recorrido"],
+  tips: ["Ajusta el respaldo para que la rodilla coincida con el eje", "Punta del pie neutra"],
+  animation: { ...base, anchor: seatAnchor, views: ["side", "oblique"], props: [{ type: "seat", x: 0, y: 0.45 }], checks: { feetGrounded: false, barOverMidfoot: false, skipElbowRom: true },
+    keyframes: [K(0, 0, -90, -10, { arm: { ua: 188, fa: 150 } }), K(0.35, -45, -90, -10, { arm: { ua: 188, fa: 150 } }), K(0.5, -82, -90, -10, { arm: { ua: 188, fa: 150 } }), K(0.58, -82, -90, -10, { arm: { ua: 188, fa: 150 } }), K(0.85, -30, -90, -10, { arm: { ua: 188, fa: 150 } })] },
+};
+
+const pushdown: SeedIn = {
+  slug: "jalon-de-triceps-polea", matchNames: ["Jalón de Tríceps en Polea", "Jalón de Tríceps en Polea con Cuerda"], name: "Jalón de tríceps en polea", muscleGroup: "Brazos",
+  primaryMuscles: ["Tríceps braquial"], secondaryMuscles: ["Ancóneo", "Core"], equipment: "Polea alta",
+  startPosition: "De pie frente a la polea, tronco ligeramente inclinado, codos pegados a las costillas con 90° de flexión, manos en el agarre (barra o cuerda).",
+  execution: "Extiende los codos empujando el agarre hacia abajo sin mover los brazos; contrae el tríceps 1 segundo y regresa controlado hasta los 90°.",
+  movementPath: "Solo se mueven los antebrazos; los codos permanecen fijos junto al cuerpo.",
+  endPosition: "Codos extendidos, muñecas neutras, hombros abajo.",
+  commonErrors: ["Despegar los codos del torso", "Balancear el tronco", "Encoger los hombros", "Dejar subir el peso demasiado rápido"],
+  tips: ["Con cuerda, abre las manos al final", "Peso que permita 10–15 repeticiones limpias"],
+  animation: { ...base, anchor: ankleAnchor, views: ["side", "oblique", "front"], props: [{ type: "cable", x: 0.2, y: 2.2 }], checks: { feetGrounded: true, barOverMidfoot: false, skipElbowRom: false },
+    keyframes: [K(0, 0, 0, 6, { arm: { ua: 178, fa: 80 } }), K(0.3, 0, 0, 6, { arm: { ua: 179, fa: 125 } }), K(0.48, 0, 0, 6, { arm: { ua: 180, fa: 178 } }), K(0.58, 0, 0, 6, { arm: { ua: 180, fa: 178 } }), K(0.8, 0, 0, 6, { arm: { ua: 179, fa: 120 } })] },
+};
+
+export const EXERCISE_SEEDS: ExerciseSeed[] = [squat, deadlift, press, bench, curl, row, pullup, pushup, hipThrust, rdl, pulldown, legExt, pushdown].map((e) => ({ ...e, animation: animationSchema.parse(e.animation) }));

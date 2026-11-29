@@ -15,9 +15,9 @@ function bounds(spec: AnimationSpec) {
   return { cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, r: Math.max(maxX - minX, maxY - minY) / 2 + 0.35 };
 }
 
-export default function ExerciseViewer({ spec, name, compact = false }: { spec: AnimationSpec; name: string; compact?: boolean }) {
+export default function ExerciseViewer({ spec, name, compact = false, capture = false, view: forced }: { spec: AnimationSpec; name: string; compact?: boolean; capture?: boolean; view?: View }) {
   const host = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<View>(spec.views[0] ?? "side");
+  const [view, setView] = useState<View>(forced ?? spec.views[0] ?? "side");
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
   const [ok, setOk] = useState(true);
@@ -27,7 +27,7 @@ export default function ExerciseViewer({ spec, name, compact = false }: { spec: 
   useEffect(() => {
     const el = host.current; if (!el) return;
     let renderer: THREE.WebGLRenderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { setOk(false); return; }
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: capture }); } catch { setOk(false); return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     el.appendChild(renderer.domElement);
     renderer.domElement.style.cssText = "width:100%;height:100%;display:block;border-radius:inherit";
@@ -110,6 +110,7 @@ export default function ExerciseViewer({ spec, name, compact = false }: { spec: 
     };
     raf = requestAnimationFrame(loop);
     (el as HTMLElement & { __seek?: (u: number) => void }).__seek = (u) => { t = u; };
+    if (capture) { state.current.playing = false; (window as unknown as { __setT: (u: number) => void }).__setT = (u) => { t = u; draw(poseAt(spec, t)); renderer.render(scene, cam); }; }
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose();
       [geo, sph, bodyMat, limbMat, propMat, plateMat, benchMat].forEach((x) => x.dispose());
@@ -119,6 +120,7 @@ export default function ExerciseViewer({ spec, name, compact = false }: { spec: 
   }, [spec]);
 
   if (!ok) return <div className="viewer-fallback">Tu dispositivo no admite gráficos 3D (WebGL). Consulta las instrucciones técnicas.</div>;
+  if (capture) return <div ref={host} id="capture" style={{ width: "100%", height: "100%" }} />;
   return (
     <div className={`viewer ${compact ? "viewer-compact" : ""}`}>
       <div ref={host} className="viewer-canvas" role="img" aria-label={`Animación 3D en bucle: ${name}`} />

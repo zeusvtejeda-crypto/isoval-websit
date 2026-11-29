@@ -226,3 +226,20 @@ describe("proveedor OpenAI", () => {
     delete process.env.AI_PROVIDER; delete process.env.OPENAI_API_KEY;
   });
 });
+
+describe("marcas personales", () => {
+  it("detecta una marca nueva solo si supera la anterior, notifica y resume por ejercicio", async () => {
+    const { ctx, gym } = await makeGym(); const { client } = await makeClient(ctx);
+    const { records } = await import("@/server/services/workouts");
+    const a = await assignRoutine(ctx, { clientId: client.id, routineId: (await makeRoutine(ctx)).id, startDate: "2026-12-01", weeks: 4 });
+    const r = await getRoutine(ctx, a.routineId); const ref = { id: client.id, gymId: gym.id }; const re = r.days[0]!.exercises[0]!;
+    const w1 = await startWorkout(ref, r.days[0]!.id, D("2026-12-02T18:00:00Z"));
+    expect((await logSet(ref, w1.id, { routineExerciseId: re.id, setNumber: 1, weightKg: 80, reps: 5 })).record).toBe(false); // primera vez: solo base
+    await finishWorkout(ref, w1.id, "", D("2026-12-02T19:00:00Z"));
+    const w2 = await startWorkout(ref, r.days[0]!.id, D("2026-12-04T18:00:00Z"));
+    expect((await logSet(ref, w2.id, { routineExerciseId: re.id, setNumber: 1, weightKg: 75, reps: 5 })).record).toBe(false);
+    expect((await logSet(ref, w2.id, { routineExerciseId: re.id, setNumber: 2, weightKg: 85, reps: 5 })).record).toBe(true);
+    const rec = await records(ref); expect(rec[0]!.bestWeight).toBe(85);
+    expect((await listNotifications(ctx)).some((n) => n.kind === "new_record")).toBe(true);
+  });
+});

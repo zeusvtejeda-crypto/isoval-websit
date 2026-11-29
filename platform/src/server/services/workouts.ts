@@ -43,15 +43,34 @@ async function ownExercise(ws: { dayId: string }, routineExerciseId: string) {
 }
 
 const setInput = z.object({ routineExerciseId: z.string().uuid(), setNumber: z.number().int().min(1).max(20), weightKg: z.number().min(0).max(1000), reps: z.number().int().min(0).max(200) });
+const est1rm = (w: number, r: number) => w * (1 + r / 30); // Epley
+
+/** Mejor 1RM estimado previo del cliente en un ejercicio, sin contar la serie que se está guardando. */
+async function previousBest(c: ClientRef, exerciseId: string, sessionId: string, reId: string, setNumber: number) {
+  const rows = await db.select({ w: s.setLogs.weightKg, r: s.setLogs.reps, sid: s.setLogs.sessionId, re: s.setLogs.routineExerciseId, n: s.setLogs.setNumber })
+    .from(s.setLogs).innerJoin(s.workoutSessions, eq(s.workoutSessions.id, s.setLogs.sessionId))
+    .where(and(eq(s.workoutSessions.clientId, c.id), eq(s.workoutSessions.gymId, c.gymId), eq(s.setLogs.exerciseId, exerciseId)));
+  const prev = rows.filter((x) => !(x.sid === sessionId && x.re === reId && x.n === setNumber));
+  return prev.length ? Math.max(...prev.map((x) => est1rm(Number(x.w), x.r))) : null;
+}
+
 export async function logSet(c: ClientRef, sessionId: string, raw: unknown) {
   const i = setInput.parse(raw);
   const ws = await ownSession(c, sessionId);
   if (ws.finishedAt) throw new AppError(409, "El entrenamiento ya terminó");
   const re = await ownExercise(ws, i.routineExerciseId);
   if (i.setNumber > re.sets + 4) throw new AppError(400, "Número de serie fuera de rango");
+  const prev = await previousBest(c, re.exerciseId, sessionId, re.id, i.setNumber);
   await db.insert(s.setLogs).values({ gymId: c.gymId, sessionId, routineExerciseId: re.id, exerciseId: re.exerciseId, setNumber: i.setNumber, weightKg: String(i.weightKg), reps: i.reps })
     .onConflictDoUpdate({ target: [s.setLogs.sessionId, s.setLogs.routineExerciseId, s.setLogs.setNumber], set: { weightKg: String(i.weightKg), reps: i.reps, loggedAt: new Date() } });
   await emit({ gymId: c.gymId, clientId: c.id, type: "set_completed", dedupeKey: `set:${sessionId}:${re.id}:${i.setNumber}` });
+  // Marca nueva: supera su mejor 1RM estimado anterior (la primera vez solo fija la base).
+  const record = prev !== null && i.weightKg > 0 && i.reps > 0 && est1rm(i.weightKg, i.reps) > prev + 0.01;
+  if (record) {
+    const [ex] = await db.select({ name: s.exercises.name }).from(s.exercises).where(eq(s.exercises.id, re.exerciseId));
+    await emit({ gymId: c.gymId, clientId: c.id, type: "new_record", payload: { exercise: ex?.name ?? "", weight: i.weightKg, reps: i.reps }, dedupeKey: `pr:${sessionId}:${re.id}:${i.setNumber}` });
+  }
+  return { record };
 }
 export async function deleteSet(c: ClientRef, sessionId: string, routineExerciseId: string, setNumber: number) {
   const ws = await ownSession(c, sessionId);
@@ -111,3 +130,21 @@ export async function exerciseProgress(c: ClientRef, exerciseId: string) {
   return [...byDay.values()];
 }
 export { parseSettings };
+
+/** Marcas personales por ejercicio: mejor peso (con sus reps), mejor 1RM estimado y fecha. */
+export async function records(c: ClientRef) {
+  const rows = await db.select({ ex: s.exercises.id, name: s.exercises.name, w: s.setLogs.weightKg, r: s.setLogs.reps, day: s.workoutSessions.localDay })
+    .from(s.setLogs).innerJoin(s.workoutSessions, eq(s.workoutSessions.id, s.setLogs.sessionId)).innerJoin(s.exercises, eq(s.exercises.id, s.setLogs.exerciseId))
+    .where(and(eq(s.workoutSessions.clientId, c.id), eq(s.workoutSessions.gymId, c.gymId)));
+  const by = new Map<string, { exerciseId: string; name: string; bestWeight: number; bestWeightReps: number; best1rm: number; best1rmDay: string; sets: number }>();
+  for (const x of rows) {
+    const w = Number(x.w); if (w <= 0) continue;
+    const cur = by.get(x.ex) ?? { exerciseId: x.ex, name: x.name, bestWeight: 0, bestWeightReps: 0, best1rm: 0, best1rmDay: x.day, sets: 0 };
+    cur.sets++;
+    if (w > cur.bestWeight || (w === cur.bestWeight && x.r > cur.bestWeightReps)) { cur.bestWeight = w; cur.bestWeightReps = x.r; }
+    const e = Math.round(est1rm(w, x.r) * 10) / 10;
+    if (e > cur.best1rm) { cur.best1rm = e; cur.best1rmDay = x.day; }
+    by.set(x.ex, cur);
+  }
+  return [...by.values()].sort((a, b) => a.name.localeCompare(b.name));
+}

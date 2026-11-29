@@ -31,3 +31,6 @@ Vercel `forma-platform` (rama claude/premium-training-platform-h9coea), BD Neon,
 
 ## Integración de Atlas Studio (Codex)
 Adoptado: proveedor OpenAI, foto de portada, descanso persistente, E2E móvil + axe (`npm run test:e2e`, 10 comprobaciones OK en Chromium). Pendiente: E2E en WebKit/Firefox. No adoptado: enlace que exige login (se mantiene enlace privado por decisión del propietario).
+
+## Marcas y GIFs (29-nov-2026)
+Marcas personales por ejercicio (mejor peso, 1RM estimado, aviso de nueva marca al cliente y al entrenador). 13 animaciones 3D propias con GIF exportable (pipeline en docs/EXERCISE_LIBRARY.md). Pendiente: animaciones para el resto de ejercicios de máquina, dibujo de cable/asiento en el visor, revisión por entrenador.

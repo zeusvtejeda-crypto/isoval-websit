@@ -6,7 +6,7 @@ import type { Ctx } from "../ctx";
 
 export type EventType =
   | "workout_started" | "workout_finished" | "set_completed" | "attendance_missed"
-  | "client_inactive" | "assignment_expiring" | "assignment_expired" | "week_completed" | "message_received";
+  | "client_inactive" | "assignment_expiring" | "assignment_expired" | "week_completed" | "message_received" | "new_record";
 
 const RULES: Record<EventType, { severity: "info" | "success" | "warning" | "critical"; title: (n: string) => string; body?: (p: Record<string, unknown>) => string }> = {
   workout_started: { severity: "info", title: (n) => `${n} comenzó su entrenamiento` },
@@ -18,6 +18,7 @@ const RULES: Record<EventType, { severity: "info" | "success" | "warning" | "cri
   assignment_expired: { severity: "critical", title: (n) => `La rutina de ${n} venció`, body: (p) => `Venció el ${p.endDate}. Asigna una nueva.` },
   week_completed: { severity: "success", title: (n) => `${n} completó una semana de entrenamiento`, body: (p) => `${p.workouts} entrenamientos` },
   message_received: { severity: "info", title: (n) => `Mensaje nuevo de ${n}` },
+  new_record: { severity: "success", title: (n) => `${n} logró una nueva marca`, body: (p) => `${p.exercise}: ${p.weight} kg × ${p.reps}` },
 };
 
 type EmitInput = { gymId: string; clientId: string; type: EventType; payload?: Record<string, unknown>; dedupeKey?: string; at?: Date };

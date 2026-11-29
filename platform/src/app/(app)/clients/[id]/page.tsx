@@ -6,7 +6,7 @@ import { listAssignments, listTemplates, getRoutine } from "@/server/services/ro
 import { clientAttendance, getSchedule } from "@/server/services/attendance";
 import { clientReport } from "@/server/services/reports";
 import { thread } from "@/server/services/messages";
-import { history } from "@/server/services/workouts";
+import { history, records } from "@/server/services/workouts";
 import { AppError } from "@/lib/errors";
 import ClientForm from "@/components/ClientForm";
 import { updateClientAction } from "@/app/actions";
@@ -17,6 +17,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { id } = await params; const ctx = await requireUser();
   let c; try { c = await getClient(ctx, id); } catch (e) { if (e instanceof AppError) notFound(); throw e; }
   const to = new Date().toISOString().slice(0, 10);
+  const recs = await records({ id, gymId: ctx.gymId });
   const [report, assigns, templates, sched, att, meas, msgs, hist] = await Promise.all([
     clientReport(ctx, id), listAssignments(ctx, id), listTemplates(ctx), getSchedule(ctx.gymId, id), clientAttendance(ctx.gymId, id, addDays(to, -60), to), listMeasurements(ctx, id), thread(ctx.gymId, id, "trainer"), history({ id, gymId: ctx.gymId }, 10),
   ]);
@@ -45,6 +46,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <div className="grid g2" style={{ marginTop: "1rem" }}>
       <section className="glass card"><h2>Historial de entrenamientos</h2>
         {hist.length === 0 ? <p className="muted">Aún no entrena.</p> : <div className="table-wrap"><table><thead><tr><th>Fecha</th><th>Día</th><th>Series</th><th>Volumen</th><th></th></tr></thead><tbody>{hist.map((h) => <tr key={h.ws.id}><td>{h.ws.localDay}</td><td>{h.dayName}</td><td>{h.sets}</td><td>{Math.round(h.volume)} kg</td><td>{h.ws.finishedAt ? <span className="badge ok">Terminado</span> : <span className="badge warn">En curso</span>}</td></tr>)}</tbody></table></div>}
+        <h3 style={{ marginTop: "1rem" }}>🏆 Marcas por ejercicio</h3>{recs.length === 0 ? <p className="muted small">Aún sin cargas registradas.</p> : <div className="table-wrap"><table><thead><tr><th>Ejercicio</th><th>Mejor peso</th><th>1RM est.</th></tr></thead><tbody>{recs.map((r) => <tr key={r.exerciseId}><td>{r.name}</td><td>{r.bestWeight} kg × {r.bestWeightReps}</td><td>{r.best1rm} kg</td></tr>)}</tbody></table></div>}
         <h3 style={{ marginTop: "1rem" }}>Historial de rutinas</h3>
         <ul>{assigns.map((a) => <li key={a.a.id}>{a.routineName} · {a.a.startDate} → {a.a.endDate} <span className="badge">{({ active: "activa", expired: "vencida", cancelled: "reemplazada" })[a.a.status]}</span></li>)}</ul>
       </section>

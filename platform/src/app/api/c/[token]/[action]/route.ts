@@ -23,7 +23,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ token: string;
   try {
     switch (action) {
       case "start": return NextResponse.json({ session: await w.startWorkout(ref, uuid.parse(body.dayId)) });
-      case "set": await w.logSet(ref, uuid.parse(body.sessionId), body); return NextResponse.json({ ok: true });
+      case "set": return NextResponse.json({ ok: true, ...(await w.logSet(ref, uuid.parse(body.sessionId), body)) });
       case "delset": await w.deleteSet(ref, uuid.parse(body.sessionId), uuid.parse(body.routineExerciseId), z.number().int().parse(body.setNumber)); return NextResponse.json({ ok: true });
       case "done": await w.setExerciseDone(ref, uuid.parse(body.sessionId), uuid.parse(body.routineExerciseId), z.boolean().parse(body.done)); return NextResponse.json({ ok: true });
       case "finish": await w.finishWorkout(ref, uuid.parse(body.sessionId), typeof body.note === "string" ? body.note : ""); return NextResponse.json({ ok: true });

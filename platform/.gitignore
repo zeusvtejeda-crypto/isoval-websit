@@ -5,3 +5,5 @@ node_modules
 !.env.example
 *.tsbuildinfo
 backups/
+scripts/.slugs.json
+scripts/.dur.json

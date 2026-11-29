@@ -19,7 +19,7 @@ export default function WorkoutPlayer({ token, dayId, dayName, dayNote = "", exe
   })])));
   const [exDone, setExDone] = useState<Set<string>>(new Set(init.done));
   const [open, setOpen] = useState<string | null>(null);
-  const [err, setErr] = useState(""); const [finished, setFinished] = useState(false);
+  const [banner, setBanner] = useState(""); const [err, setErr] = useState(""); const [finished, setFinished] = useState(false);
   const [rest, setRest] = useState<{ left: number; total: number } | null>(null);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -51,7 +51,8 @@ export default function WorkoutPlayer({ token, dayId, dayName, dayNote = "", exe
       if (!cur.weightKg.trim()) { setErr("Indica el peso (0 si es peso corporal)"); return; }
       const w = Number(cur.weightKg.replace(",", ".")), r = Number(cur.reps);
       if (!Number.isFinite(w) || w < 0 || !Number.isInteger(r) || r < 0) { setErr("Revisa peso y repeticiones"); return; }
-      await api("set", { sessionId: id, routineExerciseId: e.id, setNumber: i + 1, weightKg: w, reps: r });
+      const res = await api("set", { sessionId: id, routineExerciseId: e.id, setNumber: i + 1, weightKg: w, reps: r });
+      if (res.record) { setBanner(`🏆 ¡Nueva marca en ${e.exercise.name}! ${w} kg × ${r}`); try { navigator.vibrate?.(120); } catch { /* */ } setTimeout(() => setBanner(""), 5000); }
       const next = vals[e.id]!.map((v, j) => j === i ? { ...v, done: true } : v); setVals({ ...vals, [e.id]: next });
       if (next.every((v) => v.done)) { await api("done", { sessionId: id, routineExerciseId: e.id, done: true }); setExDone(new Set([...exDone, e.id])); } else startRest(e.restSec);
     } catch (x) { setErr((x as Error).message); }
@@ -64,12 +65,13 @@ export default function WorkoutPlayer({ token, dayId, dayName, dayNote = "", exe
     <div className="row between"><h1>{dayName}</h1><span className="badge">{doneN}/{total} series</span></div>
     <div className="bar" style={{ margin: ".5rem 0 1rem" }}><i style={{ width: `${(doneN / Math.max(1, total)) * 100}%` }} /></div>
     {dayNote && <section className="glass card"><h3>Nota del entrenador</h3><p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{dayNote}</p></section>}
+    {banner && <div className="notice ok" role="status" style={{ position: "sticky", top: ".5rem", zIndex: 25, fontWeight: 700 }}>{banner}</div>}
     {err && <div className="notice err" role="alert">{err}</div>}
     {exercises.map((e) => (<section key={e.id} className="glass card">
       <div className="row between"><h2 style={{ margin: 0 }}>{e.exercise.name}</h2>{exDone.has(e.id) && <span className="badge ok">✓ Completo</span>}</div>
       <div className="small muted">{e.sets} series · {e.repsMin === e.repsMax ? e.repsMin : `${e.repsMin}-${e.repsMax}`} reps · descanso {e.restSec}s{e.tempo ? ` · tempo ${e.tempo}` : ""}{e.last ? ` · última vez ${e.last.weightKg} kg × ${e.last.reps}` : ""}</div>
       {e.notes && <div className="notice" style={{ margin: ".6rem 0 0" }}>📝 {e.notes}</div>}
-      {!e.exercise.animation && e.exercise.images.length > 0 && <div style={{ maxWidth: 260, margin: ".7rem 0 0" }}><ExerciseImages images={e.exercise.images} name={e.exercise.name} /></div>}
+      {e.exercise.images.length > 0 && <div style={{ maxWidth: 260, margin: ".7rem 0 0" }}><ExerciseImages images={e.exercise.images} name={e.exercise.name} /></div>}
       <div style={{ margin: ".8rem 0 .3rem" }} className="small muted set-row"><span /><span>Peso (kg)</span><span>Reps</span><span /></div>
       {vals[e.id]!.map((v, i) => (<div key={i} className={`set-row ${v.done ? "done" : ""}`}><span className="n">{i + 1}</span>
         <input aria-label={`Peso serie ${i + 1}`} inputMode="decimal" value={v.weightKg} disabled={v.done} onChange={(x) => setVals({ ...vals, [e.id]: vals[e.id]!.map((s, j) => j === i ? { ...s, weightKg: x.target.value } : s) })} />
