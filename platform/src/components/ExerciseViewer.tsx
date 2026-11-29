@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { createHumanRig } from "./humanRig";
 import { poseAt, type AnimationSpec, type Pose, type V2 } from "@/domain/animation";
 
 type View = "side" | "front" | "oblique";
@@ -98,6 +100,17 @@ export default function ExerciseViewer({ spec, name, compact = false, capture = 
       dbs.forEach((d) => d.position.set(p.wrist.x, p.wrist.y, (d.userData.s as number) * gz));
     };
 
+    // Humanoide realista (si carga); mientras tanto o si falla, queda el cuerpo procedural.
+    let rig: ReturnType<typeof createHumanRig> | null = null; let alive = true; let lastPose: Pose | null = null;
+    new GLTFLoader().loadAsync("/models/humanoid.glb").then((g) => {
+      if (!alive) return;
+      rig = createHumanRig(g); scene.add(rig.root);
+      [...limbs, ...joints, ...shoes].forEach((m) => { m.visible = false; });
+      (window as unknown as { __ready?: boolean }).__ready = true;
+      if (lastPose) { rig.apply(lastPose, hasBar ? 0.27 : 0.2); renderer.render(scene, cam); }
+    }).catch(() => { (window as unknown as { __ready?: boolean }).__ready = true; });
+    const poseHuman = (p: Pose) => { lastPose = p; rig?.apply(p, hasBar ? 0.27 : 0.2); };
+
     const place = () => {
       const v = state.current.view; const dist = b.r / Math.tan((cam.fov * Math.PI) / 360) * 1.05;
       const ang = v === "side" ? 0 : v === "front" ? Math.PI / 2 : Math.PI / 4;
@@ -117,13 +130,13 @@ export default function ExerciseViewer({ spec, name, compact = false, capture = 
       if (!visible || document.hidden) return;
       if (state.current.playing) t = (t + (dt * state.current.speed) / spec.durationMs) % 1;
       if (lastView !== state.current.view) { lastView = state.current.view; place(); }
-      draw(poseAt(spec, t)); renderer.render(scene, cam);
+      { const pz = poseAt(spec, t); draw(pz); poseHuman(pz); renderer.render(scene, cam); }
     };
     raf = requestAnimationFrame(loop);
     (el as HTMLElement & { __seek?: (u: number) => void }).__seek = (u) => { t = u; };
-    if (capture) { state.current.playing = false; (window as unknown as { __setT: (u: number) => void }).__setT = (u) => { t = u; draw(poseAt(spec, t)); renderer.render(scene, cam); }; }
+    if (capture) { state.current.playing = false; (window as unknown as { __setT: (u: number) => void }).__setT = (u) => { t = u; const pz = poseAt(spec, t); draw(pz); poseHuman(pz); renderer.render(scene, cam); }; }
     return () => {
-      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose();
+      alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose();
       [geo, sph, box, ...extra, bodyMat, limbMat, shortsMat, shoeMat, hairMat, propMat, plateMat, benchMat].forEach((x) => x.dispose());
       scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry && m.geometry !== geo && m.geometry !== sph) m.geometry.dispose(); });
       renderer.domElement.remove();
