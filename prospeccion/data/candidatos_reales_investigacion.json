@@ -22,6 +22,34 @@
    "senal_fecha": "2024-01-01",
    "relacion_oferta": 1,
    "dominio": "pendiente2.invalid"
+  },
+  {
+   "nombre": "Hoteles Fray (Fray Select / Fray Junípero Serra)",
+   "dominio": "hotelesfray.com",
+   "industria": "hospitalidad",
+   "mercado": "Tepic",
+   "tamano": "pequeña-mediana",
+   "senal": "opera Fray Select, hotel nuevo con restaurante Piso Uno (sin fecha de obra ni ampliación)",
+   "senal_url": "https://hotelesfray.com/en/frayselect/",
+   "senal_fecha": "2026-03-01",
+   "relacion_oferta": 1,
+   "email": "recepcion@hotelfrayselect.com",
+   "email_fuente": "https://hotelesfray.com/en/frayselect/",
+   "email_verificado": false,
+   "cargo": "",
+   "_nota": "Solo correo genérico de recepción; sin responsable ni señal de obra. Pendiente identificar decisor."
+  },
+  {
+   "nombre": "Real de San Pancho",
+   "dominio": "realdesanpancho.com",
+   "industria": "desarrollo inmobiliario",
+   "mercado": "Riviera Nayarit",
+   "tamano": "pequeña-mediana",
+   "senal": "preventa de lotes con entrega prevista en 2027",
+   "senal_url": "https://realdesanpancho.com/",
+   "senal_fecha": "2026-06-01",
+   "relacion_oferta": 2,
+   "_nota": "Sitio no accesible desde este entorno; sin correo ni responsable."
   }
  ]
 }
