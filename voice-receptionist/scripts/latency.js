@@ -14,9 +14,9 @@ const pct = (a, p) => a.slice().sort((x, y) => x - y)[Math.min(a.length - 1, Mat
 const A = [], B = [], W = [], E2E = [];
 for (let i = 0; i < N; i++) {
   const t0 = performance.now();
-  const [a, av] = await call('check_availability', { service_id: 'consulta_inicial' });
+  const [a, av] = await call('check_availability', { service_id: 'diagnostico' });
   const slot = av.slots[0];
-  const [b, bk] = await call('book_appointment', { conversation_id: 'c' + i, service_id: 'consulta_inicial', start: av.slots[i % av.slots.length].start, name: 'Prueba', contact_phone: '+5231100000' + String(i).padStart(2, '0'), whatsapp_opt_in: true, caller_confirmed: true });
+  const [b, bk] = await call('book_appointment', { conversation_id: 'c' + i, service_id: 'diagnostico', start: av.slots[i % av.slots.length].start, name: 'Prueba', contact_phone: '+5231100000' + String(i).padStart(2, '0'), whatsapp_opt_in: true, caller_confirmed: true });
   let w = 0; if (bk.status === 'confirmed') [w] = await call('send_whatsapp_confirmation', { booking_id: bk.booking_id });
   A.push(a); B.push(b); W.push(w); E2E.push(performance.now() - t0);
 }

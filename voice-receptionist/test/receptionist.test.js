@@ -7,7 +7,7 @@ import { loadConfig } from '../src/server.js';
 import { zonedToUtc } from '../src/tz.js';
 
 const avail = async (t, extra = {}) =>
-  (await t.call('check_availability', { service_id: 'consulta_inicial', ...extra })).body;
+  (await t.call('check_availability', { service_id: 'diagnostico', ...extra })).body;
 
 test('auth: sin token => 401; token incorrecto => 401', async () => {
   const t = await start();
@@ -37,7 +37,7 @@ test('reserva exitosa: ofrece hasta 2 horarios, confirma y envía WhatsApp una s
   assert.equal(w1.body.status, 'accepted');
   assert.equal(w2.body.status, 'already_handled');
   assert.equal(t.whatsapp.sent.length, 1);
-  assert.deepEqual(t.whatsapp.sent[0].params.slice(0, 2), ['ISOVAL Arquitectura y Construcción', 'consulta inicial sin costo']);
+  assert.deepEqual(t.whatsapp.sent[0].params.slice(0, 2), ['Villeda', 'llamada de diagnóstico']);
   t.close();
 });
 

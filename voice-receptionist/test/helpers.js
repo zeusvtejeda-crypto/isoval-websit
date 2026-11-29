@@ -20,6 +20,6 @@ export async function start(over = {}) {
   return { app, calendar, whatsapp, call, base, close: () => server.close() };
 }
 export const bookBody = (slot, extra = {}) => ({
-  conversation_id: 'conv_1', service_id: 'consulta_inicial', start: slot.start, name: 'Ana Prueba',
+  conversation_id: 'conv_1', service_id: 'diagnostico', start: slot.start, name: 'Ana Prueba',
   contact_phone: '+523110000001', whatsapp_opt_in: true, caller_confirmed: true, ...extra,
 });

@@ -1,32 +1,31 @@
 {
-  "_nota": "DATOS DE PRUEBA/SUPUESTOS: confirmar horarios, duración, zona y derivación antes de producción.",
-  "name": "ISOVAL Arquitectura y Construcción",
+  "_nota": "Villeda (logística y marketing). SUPUESTOS a confirmar: servicio/duración y cierre a las 17:00.",
+  "name": "Villeda",
   "timezone": "America/Mazatlan",
   "locale": "es-MX",
   "services": [
-    { "id": "consulta_inicial", "name": "consulta inicial sin costo", "duration_min": 60 },
-    { "id": "visita_sitio", "name": "visita de diagnóstico al terreno u obra", "duration_min": 90 }
+    { "id": "diagnostico", "name": "llamada de diagnóstico", "duration_min": 30 }
   ],
   "working_hours": {
-    "mon": [["09:00", "18:00"]], "tue": [["09:00", "18:00"]], "wed": [["09:00", "18:00"]],
-    "thu": [["09:00", "18:00"]], "fri": [["09:00", "18:00"]], "sat": [["09:00", "14:00"]], "sun": []
+    "mon": [["08:00", "17:00"]], "tue": [["08:00", "17:00"]], "wed": [["08:00", "17:00"]],
+    "thu": [["08:00", "17:00"]], "fri": [["08:00", "17:00"]], "sat": [], "sun": []
   },
   "handoff": {
+    "phone": "+523114957286",
     "hours": {
-      "mon": [["09:00", "18:00"]], "tue": [["09:00", "18:00"]], "wed": [["09:00", "18:00"]],
-      "thu": [["09:00", "18:00"]], "fri": [["09:00", "18:00"]], "sat": [["09:00", "14:00"]], "sun": []
+      "mon": [["08:00", "17:00"]], "tue": [["08:00", "17:00"]], "wed": [["08:00", "17:00"]],
+      "thu": [["08:00", "17:00"]], "fri": [["08:00", "17:00"]], "sat": [], "sun": []
     }
   },
   "booking": { "slot_step_min": 30, "min_notice_min": 120, "horizon_days": 30, "buffer_min": 0 },
-  "contact": { "phone": "+52 311 161 4155", "email": "isovalinc@gmail.com", "web": "isoval.com.mx" },
   "faq": [
-    { "q": "zonas", "a": "Atendemos Tepic, Bahía de Banderas y Riviera Nayarit. Puerto Vallarta se evalúa caso por caso." },
-    { "q": "diseño y construcción", "a": "Hacemos diseño y construcción con el mismo equipo. También proyectos solo de diseño o solo de construcción si ya tienes planos." },
-    { "q": "duración", "a": "Una remodelación toma de 6 a 10 semanas. Una construcción residencial completa, de 6 a 12 meses. El cronograma exacto se define en la fase de planeación." },
-    { "q": "presupuesto", "a": "El presupuesto ejecutivo se cierra antes de iniciar obra. Solo cambia si pides modificaciones fuera del alcance acordado." },
-    { "q": "cómo empezar", "a": "Agendamos una consulta o visita inicial sin costo. Puedo reservarla ahora." },
-    { "q": "servicios", "a": "Diseño arquitectónico: residencial y comercial, interiores, renders 3D, planos y memoria descriptiva. Construcción integral: residencial, locales y edificios, remodelaciones, acabados y supervisión de obra." },
-    { "q": "proceso", "a": "Cinco etapas: diagnóstico, diseño, planeación, construcción y entrega." },
-    { "q": "contacto", "a": "WhatsApp y teléfono: 311 161 4155. Correo: isovalinc arroba gmail punto com." }
+    { "q": "qué hacen", "a": "Villeda es una empresa de logística y marketing. Nos encargamos de la logística de tu negocio, de ampliar tus ventas y de que más gente te conozca y te vea." },
+    { "q": "precios", "a": "No tenemos precios fijos. Se adaptan a las necesidades de cada negocio, por eso lo mejor es agendar una llamada para darte una propuesta." },
+    { "q": "dirección", "a": "No contamos con una dirección física para atención. Trabajamos por llamada y nos movemos hacia donde está tu negocio." },
+    { "q": "zonas", "a": "Atendemos todo México. Podemos viajar y movernos según el proyecto." },
+    { "q": "formas de pago", "a": "Aceptamos efectivo, transferencia y tarjeta." },
+    { "q": "tiempos", "a": "Depende del proyecto y varía. Normalmente iniciamos tu proyecto entre 24 y 72 horas después de acordar." },
+    { "q": "requisitos", "a": "No hay requisitos. Solo necesitas llamarnos o agendar una llamada." },
+    { "q": "horario", "a": "Atendemos de lunes a viernes, de 8 de la mañana a 5 de la tarde." }
   ]
 }
