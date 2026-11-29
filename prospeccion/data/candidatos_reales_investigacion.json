@@ -41,15 +41,18 @@
   },
   {
    "nombre": "Real de San Pancho",
-   "dominio": "realdesanpancho.com",
+   "dominio": "realsanpancho.com.mx",
    "industria": "desarrollo inmobiliario",
    "mercado": "Riviera Nayarit",
    "tamano": "pequeña-mediana",
-   "senal": "preventa de lotes con entrega prevista en 2027",
-   "senal_url": "https://realdesanpancho.com/",
+   "senal": "promueve lotes residenciales en condominio con acceso controlado en San Pancho",
+   "senal_url": "https://realsanpancho.com.mx/",
    "senal_fecha": "2026-06-01",
    "relacion_oferta": 2,
-   "_nota": "Sitio no accesible desde este entorno; sin correo ni responsable."
+   "_nota": "Sitio oficial: realsanpancho.com.mx (realdesanpancho.com no existe en DNS; es otro dominio). Contacto publicado: Gmail personal + tel 322 135 9813; sin responsable. Entrega 2027 viene de un sitio de terceros, no verificada. Sitio creado por Concept Marketing. Canal de ventas de lotes, no necesariamente de obra: validar con el usuario antes de contactar.",
+   "email": "pelayoanadelia05@gmail.com",
+   "email_fuente": "https://realsanpancho.com.mx/ (sección Contacto)",
+   "email_verificado": false
   }
  ]
 }
