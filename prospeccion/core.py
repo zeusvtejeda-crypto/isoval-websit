@@ -100,9 +100,10 @@ def draft_first(c, contact_id):
     co = c.execute("SELECT * FROM companies WHERE id=?", (ct["company_id"],)).fetchone(); cfg = cfg_of(c, ct["campaign_id"])
     pend = []
     if not co["senal_verificada"]: pend.append("señal sin fuente")
-    if not ct["nombre"]: pend.append("falta nombre del contacto")
+    generico = not ct["nombre"]
+    if generico: pend.append("sin contacto nombrado: saludo genérico, confirmar destinatario")
     if cfg["remitente"]["nombre"] == "PENDIENTE": pend.append("remitente sin definir")
-    nombre = (ct["nombre"] or "").split(" ")[0]
+    nombre = (ct["nombre"] or "").split(" ")[0] or f"equipo de {co['nombre']}"
     asunto = f"Diseño y obra para {co['nombre']}"
     cuerpo = (f"Hola {nombre},\n\nVi que {co['nombre']} {co['senal']}. Escribo porque, en proyectos así, suele pesar tener diseño y obra "
       f"bajo un mismo equipo.\n\n{cfg['negocio']['oferta']}\n\nComo referencia: {cfg['negocio']['prueba_aprobada'][1]}.\n\n{cfg['cta']}\n\n")

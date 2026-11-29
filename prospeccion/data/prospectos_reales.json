@@ -1,0 +1,22 @@
+{
+ "_aviso": "Prospectos REALES con fuente. Correo publicado en el sitio oficial; sin decisor nombrado.",
+ "prospectos": [
+  {
+   "nombre": "CAM Grupo",
+   "dominio": "c21camgrupo.com",
+   "industria": "desarrollo inmobiliario",
+   "mercado": "Riviera Nayarit",
+   "tamano": "mediana",
+   "contacto": null,
+   "cargo": "",
+   "email": "ventas@c21camgrupo.com",
+   "email_fuente": "https://www.camgrupo.com/ (mailto en el pie de página y sección Contacto)",
+   "email_verificado": true,
+   "senal": "tiene en preventa Kumo Living (27 residencias) e Higuera Residence (126 lotes) en Punta de Mita, y Cumbres de Mita en desarrollo",
+   "senal_url": "https://www.camgrupo.com/",
+   "senal_fecha": "2026-11-01",
+   "relacion_oferta": 2,
+   "tel_publicado": "+52 322 297 5801"
+  }
+ ]
+}
