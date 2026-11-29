@@ -20,7 +20,9 @@ for (const e of EXERCISE_SEEDS) {
   for (const name of e.matchNames ?? []) {
     const rows = await db.select().from(s.exercises).where(eq(s.exercises.name, name));
     for (const x of rows) {
-      if (x.gymId === null || x.startPosition !== PEND) continue; // no pisar texto que el entrenador ya redactó
+      if (x.gymId === null) continue;
+      if (x.startPosition === e.startPosition) { if (gif) await db.update(s.exercises).set({ images: gif }).where(eq(s.exercises.id, x.id)); continue; } // ya enlazado: solo asegura el GIF
+      if (x.startPosition !== PEND) continue; // no pisar texto que el entrenador ya redactó
       await db.update(s.exercises).set({ startPosition: e.startPosition, execution: e.execution, movementPath: e.movementPath, endPosition: e.endPosition, commonErrors: e.commonErrors, tips: e.tips, primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles, animation: e.animation, ...(gif ? { images: gif } : {}) }).where(eq(s.exercises.id, x.id));
       linked++;
     }
