@@ -37,8 +37,11 @@ export default function ExerciseViewer({ spec, name, compact = false, capture = 
     const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2, 4, 3); scene.add(key);
     const css = getComputedStyle(document.documentElement);
     const col = (v: string, d: string) => new THREE.Color(css.getPropertyValue(v).trim() || d);
-    const bodyMat = new THREE.MeshStandardMaterial({ color: col("--accent", "#0a84ff"), roughness: 0.45, metalness: 0.1 });
-    const limbMat = new THREE.MeshStandardMaterial({ color: col("--accent-2", "#64d2ff"), roughness: 0.5, metalness: 0.05 });
+    const bodyMat = new THREE.MeshStandardMaterial({ color: col("--accent", "#d7141f"), roughness: 0.55, metalness: 0.05 }); // camiseta
+    const limbMat = new THREE.MeshStandardMaterial({ color: 0xd2996f, roughness: 0.62, metalness: 0 }); // piel
+    const shortsMat = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.7 });
+    const shoeMat = new THREE.MeshStandardMaterial({ color: 0xf1f1f1, roughness: 0.6 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: 0x2b1b13, roughness: 0.8 });
     const propMat = new THREE.MeshStandardMaterial({ color: 0x8e8e93, roughness: 0.4, metalness: 0.7 });
     const plateMat = new THREE.MeshStandardMaterial({ color: 0x3a3a3c, roughness: 0.6, metalness: 0.3, transparent: true, opacity: 0.38 });
     const benchMat = new THREE.MeshStandardMaterial({ color: 0x3a3a3c, roughness: 0.8 });
@@ -46,15 +49,20 @@ export default function ExerciseViewer({ spec, name, compact = false, capture = 
     floor.rotation.x = -Math.PI / 2; scene.add(floor);
     const b = bounds(spec); floor.position.x = b.cx;
 
-    const geo = new THREE.CylinderGeometry(1, 1, 1, 16); const sph = new THREE.SphereGeometry(1, 16, 12);
+    const geo = new THREE.CylinderGeometry(1, 1, 1, 16); const sph = new THREE.SphereGeometry(1, 20, 14); const box = new THREE.BoxGeometry(1, 1, 1);
+    const extra: THREE.BufferGeometry[] = [];
     const limbs: THREE.Mesh[] = []; const joints: THREE.Mesh[] = [];
-    const seg = (mat: THREE.Material, r: number) => { const m = new THREE.Mesh(geo, mat); m.userData.r = r; scene.add(m); limbs.push(m); return m; };
-    const jnt = (mat: THREE.Material, r: number) => { const m = new THREE.Mesh(sph, mat); m.scale.setScalar(r); scene.add(m); joints.push(m); return m; };
-    // 0-3 piernas (izq: tibia, muslo; der: tibia, muslo), 4 tronco, 5 pelvis, 6 hombros, 7-10 brazos (izq: brazo, antebrazo; der: ...)
-    const radii = [0.06, 0.075, 0.06, 0.075, 0.115, 0.08, 0.07, 0.05, 0.042, 0.05, 0.042];
-    const segs = radii.map((r, i) => seg(i < 4 ? limbMat : bodyMat, r));
-    const jts = Array.from({ length: 12 }, () => jnt(bodyMat, 0.058));
-    const head = jnt(limbMat, 0.105);
+    const tap = (mat: THREE.Material, rTop: number, rBot: number) => { const g = new THREE.CylinderGeometry(rTop, rBot, 1, 22); extra.push(g); const m = new THREE.Mesh(g, mat); scene.add(m); limbs.push(m); return m; };
+    const jnt = (mat: THREE.Material, r: number, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(sph, mat); m.scale.set(r * sx, r * sy, r * sz); scene.add(m); joints.push(m); return m; };
+    // cuerpo con proporciones: miembros cónicos, torso aplanado, cuello, cabeza con cabello y nariz (marca el frente), manos y zapatos
+    const shank = [0, 1].map(() => tap(limbMat, 0.058, 0.038)), thigh = [0, 1].map(() => tap(limbMat, 0.088, 0.06));
+    const upper = [0, 1].map(() => tap(limbMat, 0.04, 0.052)), fore = [0, 1].map(() => tap(limbMat, 0.03, 0.04));
+    const torso = tap(bodyMat, 0.105, 0.088); const neck = tap(limbMat, 0.042, 0.048);
+    const pelvis = jnt(shortsMat, 0.1, 1.1, 1, 1.75);
+    const knees = [0, 1].map(() => jnt(limbMat, 0.062)), elbows = [0, 1].map(() => jnt(limbMat, 0.043)), hands = [0, 1].map(() => jnt(limbMat, 0.04));
+    const delts = [0, 1].map(() => jnt(bodyMat, 0.066)); const hipJ = [0, 1].map(() => jnt(shortsMat, 0.092));
+    const shoes = [0, 1].map(() => { const m = new THREE.Mesh(box, shoeMat); m.scale.set(0.27, 0.085, 0.1); scene.add(m); return m; });
+    const head = jnt(limbMat, 0.105, 1.05, 1.18, 0.95); const hair = jnt(hairMat, 0.108, 1.0, 1.0, 0.98); const nose = jnt(limbMat, 0.02);
     const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.5, 12), propMat); bar.rotation.x = Math.PI / 2; scene.add(bar);
     const plates = [-1, 1].map((s) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 28), plateMat); m.rotation.x = Math.PI / 2; m.userData.s = s; scene.add(m); return m; });
     const dbs = [-1, 1].map((s) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.22, 12), plateMat); m.rotation.x = Math.PI / 2; m.userData.s = s; scene.add(m); return m; });
@@ -64,25 +72,28 @@ export default function ExerciseViewer({ spec, name, compact = false, capture = 
       if (p.type === "bench") { const m = new THREE.Mesh(new THREE.BoxGeometry(p.length, 0.1, 0.3), benchMat); m.position.set(p.x + p.length / 2 - 0.2, p.y - 0.05, 0); scene.add(m); const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, p.y - 0.1, 0.28), benchMat); leg.position.set(p.x + p.length / 2 - 0.2, (p.y - 0.1) / 2, 0); scene.add(leg); }
       if (p.type === "pullbar") { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.3, 12), propMat); m.rotation.x = Math.PI / 2; m.position.set(p.x, p.y, 0); scene.add(m); [-0.65, 0.65].forEach((z) => { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, p.y + 0.2, 8), propMat); post.position.set(p.x - 0.0, (p.y + 0.2) / 2 - 0.1, z); scene.add(post); }); }
     }
-    const set = (m: THREE.Mesh, a: THREE.Vector3, c: THREE.Vector3, r: number) => {
+    const set = (m: THREE.Mesh, a: THREE.Vector3, c: THREE.Vector3, sx = 1, sz = 1) => {
       const d = c.clone().sub(a); const l = Math.max(d.length(), 1e-4);
-      m.position.copy(a).addScaledVector(d, 0.5); m.scale.set(r, l, r); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+      m.position.copy(a).addScaledVector(d, 0.5); m.scale.set(sx, l, sz); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
     };
     const V = (q: V2, z: number) => new THREE.Vector3(q.x, q.y, z);
     const draw = (p: Pose) => {
       const hz = 0.09, sz = 0.2, fz = 0.1, gz = hasBar ? 0.27 : 0.2;
-      let ji = 0;
       [-1, 1].forEach((s, k) => {
         const ank = V(p.ankle, s * fz), kn = V(p.knee, s * (fz * 0.8 + hz * 0.2)), hp = V(p.hip, s * hz);
-        set(segs[k * 2]!, ank, kn, 0.06); set(segs[k * 2 + 1]!, kn, hp, 0.075);
-        [ank, kn, hp].forEach((v) => jts[ji++]!.position.copy(v));
+        set(shank[k]!, ank, kn); set(thigh[k]!, kn, hp); knees[k]!.position.copy(kn); hipJ[k]!.position.copy(hp);
+        shoes[k]!.position.set(p.ankle.x + 0.065, p.ankle.y - 0.045, s * fz);
         const sh = V(p.shoulder, s * sz), el = V(p.elbow, s * (sz + 0.03)), wr = V(p.wrist, s * gz);
-        set(segs[7 + k * 2]!, sh, el, 0.05); set(segs[8 + k * 2]!, el, wr, 0.042);
-        [sh, el, wr].forEach((v) => jts[ji++]!.position.copy(v));
+        set(upper[k]!, sh, el); set(fore[k]!, el, wr); elbows[k]!.position.copy(el); hands[k]!.position.copy(wr); delts[k]!.position.copy(sh);
       });
-      set(segs[4]!, V(p.hip, 0), V(p.shoulder, 0), 0.115);
-      set(segs[5]!, V(p.hip, -hz), V(p.hip, hz), 0.08); set(segs[6]!, V(p.shoulder, -sz), V(p.shoulder, sz), 0.07);
+      set(torso, V(p.hip, 0), V(p.shoulder, 0), 0.78, 1.55);
+      pelvis.position.set(p.hip.x, p.hip.y, 0);
+      set(neck, V(p.shoulder, 0), V(p.head, 0));
       head.position.set(p.head.x, p.head.y, 0);
+      const tr = new THREE.Vector2(p.head.x - p.shoulder.x, p.head.y - p.shoulder.y).normalize(); // dirección del cuello
+      const fwd = new THREE.Vector2(tr.y, -tr.x); // perpendicular: hacia donde mira (+x en postura de pie)
+      hair.position.set(p.head.x - fwd.x * 0.028 + tr.x * 0.018, p.head.y - fwd.y * 0.028 + tr.y * 0.018, 0);
+      nose.position.set(p.head.x + fwd.x * 0.105, p.head.y + fwd.y * 0.105 - 0.005, 0);
       bar.position.set(p.wrist.x, p.wrist.y, 0); plates.forEach((pl) => pl.position.set(p.wrist.x, p.wrist.y, (pl.userData.s as number) * 0.62));
       dbs.forEach((d) => d.position.set(p.wrist.x, p.wrist.y, (d.userData.s as number) * gz));
     };
@@ -113,7 +124,7 @@ export default function ExerciseViewer({ spec, name, compact = false, capture = 
     if (capture) { state.current.playing = false; (window as unknown as { __setT: (u: number) => void }).__setT = (u) => { t = u; draw(poseAt(spec, t)); renderer.render(scene, cam); }; }
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose();
-      [geo, sph, bodyMat, limbMat, propMat, plateMat, benchMat].forEach((x) => x.dispose());
+      [geo, sph, box, ...extra, bodyMat, limbMat, shortsMat, shoeMat, hairMat, propMat, plateMat, benchMat].forEach((x) => x.dispose());
       scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry && m.geometry !== geo && m.geometry !== sph) m.geometry.dispose(); });
       renderer.domElement.remove();
     };
