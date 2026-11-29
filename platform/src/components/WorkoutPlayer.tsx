@@ -75,7 +75,7 @@ export default function WorkoutPlayer({ token, dayId, dayName, dayNote = "", exe
         <input aria-label={`Peso serie ${i + 1}`} inputMode="decimal" value={v.weightKg} disabled={v.done} onChange={(x) => setVals({ ...vals, [e.id]: vals[e.id]!.map((s, j) => j === i ? { ...s, weightKg: x.target.value } : s) })} />
         <input aria-label={`Repeticiones serie ${i + 1}`} inputMode="numeric" value={v.reps} disabled={v.done} onChange={(x) => setVals({ ...vals, [e.id]: vals[e.id]!.map((s, j) => j === i ? { ...s, reps: x.target.value } : s) })} />
         <button className={`chk ${v.done ? "on" : ""}`} aria-label={v.done ? `Deshacer serie ${i + 1}` : `Completar serie ${i + 1}`} aria-pressed={v.done} onClick={() => toggleSet(e, i)}>✓</button></div>))}
-      <div className="row" style={{ marginTop: ".6rem" }}><button className="btn ghost sm" onClick={() => setOpen(open === e.id ? null : e.id)}>{open === e.id ? "Ocultar técnica" : "Ver técnica 3D"}</button>
+      <div className="row" style={{ marginTop: ".6rem" }}><button className="btn ghost sm" onClick={() => setOpen(open === e.id ? null : e.id)}>{open === e.id ? "Ocultar técnica" : e.exercise.animation ? "Ver técnica 3D" : "Ver técnica"}</button>
         <button className="btn ghost sm" onClick={() => startRest(e.restSec)}>⏱ Descanso {e.restSec}s</button></div>
       {open === e.id && <div style={{ marginTop: ".8rem" }}>{e.exercise.animation ? <ExerciseViewer spec={e.exercise.animation} name={e.exercise.name} /> : <ExerciseImages images={e.exercise.images} name={e.exercise.name} />}<div style={{ marginTop: ".8rem" }}><ExerciseInfo e={e.exercise} /></div></div>}
     </section>))}
