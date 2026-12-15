@@ -25,12 +25,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>ISOVAL — Arquitectos y Constructora en Tepic, Nayarit</title>
-<meta name="description" content="ISOVAL — Arquitectos y constructora en Tepic, Nayarit. Diseño arquitectónico y construcción con un solo equipo, del primer trazo a la obra terminada."/>
+<title>ISOVAL | Arquitectura, Construcción y Reparaciones en Tepic</title>
+<meta name="description" content="Servicios de arquitectura, construcción, remodelación, reparaciones y mantenimiento de propiedades en Tepic y Xalisco. Solicita tu cotización con ISOVAL."/>
 <meta name="robots" content="index,follow"/>
 <meta name="theme-color" content="#F5F3EE"/>
-<meta property="og:title" content="ISOVAL — Arquitectura & Construcción · Tepic, Nayarit"/>
-<meta property="og:description" content="Del trazo exacto a la obra terminada. Arquitectura y construcción con precisión técnica en Nayarit."/>
+<meta property="og:title" content="ISOVAL | Arquitectura, Construcción y Reparaciones en Tepic"/>
+<meta property="og:description" content="Servicios de arquitectura, construcción, remodelación, reparaciones y mantenimiento de propiedades en Tepic y Xalisco. Solicita tu cotización con ISOVAL."/>
 <meta property="og:image" content="https://isoval.com.mx/imgs/facade.jpg"/>
 <meta property="og:image:width" content="1400"/>
 <meta property="og:image:height" content="787"/>
@@ -40,8 +40,8 @@
 <meta property="og:locale" content="es_MX"/>
 <meta property="og:site_name" content="ISOVAL"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="ISOVAL — Arquitectura & Construcción · Nayarit"/>
-<meta name="twitter:description" content="Precisión desde el primer trazo hasta la obra terminada."/>
+<meta name="twitter:title" content="ISOVAL | Arquitectura, Construcción y Reparaciones en Tepic"/>
+<meta name="twitter:description" content="Arquitectura, construcción, remodelación, reparaciones y mantenimiento de propiedades en Tepic y Xalisco."/>
 <meta name="twitter:image" content="https://isoval.com.mx/imgs/facade.jpg"/>
 <link rel="canonical" href="https://isoval.com.mx/"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/imgs/favicon-32.png"/>
@@ -97,12 +97,13 @@
       "geo": { "@type": "GeoCoordinates", "latitude": 21.5039, "longitude": -104.8946 },
       "areaServed": [
         { "@type": "City", "name": "Tepic" },
+        { "@type": "City", "name": "Xalisco" },
         { "@type": "City", "name": "Bahía de Banderas" },
         { "@type": "Place", "name": "Riviera Nayarit" },
         { "@type": "City", "name": "Puerto Vallarta" }
       ],
       "sameAs": ["https://instagram.com/isovalinc"],
-      "description": "Estudio de arquitectura y construcción en Tepic, Nayarit. Precisión desde el primer trazo hasta la obra terminada.",
+      "description": "Arquitectura, construcción, remodelación, reparaciones y mantenimiento de propiedades en Tepic y Xalisco, Nayarit.",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Servicios de arquitectura y construcción",
@@ -123,6 +124,46 @@
               "@type": "Service",
               "name": "Construcción Integral",
               "description": "Construcción residencial, edificios y locales comerciales, remodelaciones, acabados y supervisión de obra con control de calidad de principio a fin.",
+              "provider": { "@id": "https://isoval.com.mx/#business" },
+              "areaServed": "Nayarit"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Reparaciones y arreglos del hogar",
+              "description": "Plomería, electricidad, pintura, albañilería, impermeabilización y mantenimiento general para casas y negocios en Tepic y Xalisco.",
+              "provider": { "@id": "https://isoval.com.mx/#business" },
+              "areaServed": "Nayarit"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mantenimiento empresarial",
+              "description": "Mantenimiento preventivo y correctivo para hoteles, inmobiliarias, oficinas, restaurantes, clínicas, comercios y administradores de propiedades.",
+              "provider": { "@id": "https://isoval.com.mx/#business" },
+              "areaServed": "Nayarit"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Remodelaciones",
+              "description": "Remodelación de interiores, fachadas, cocinas, baños, terrazas y locales comerciales.",
+              "provider": { "@id": "https://isoval.com.mx/#business" },
+              "areaServed": "Nayarit"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Valuación de inmuebles",
+              "description": "Valuación de propiedades para compra, venta o inversión.",
               "provider": { "@id": "https://isoval.com.mx/#business" },
               "areaServed": "Nayarit"
             }
@@ -438,6 +479,77 @@ section{padding:120px 0;scroll-margin-top:88px;}
 .serv-ghost{position:absolute;right:-10px;bottom:-40px;font-family:var(--font-d);font-size:160px;font-weight:700;color:var(--paper-2);z-index:0;line-height:1;transition:transform .7s var(--ease-fluid);}
 .serv-panel:hover .serv-ghost{transform:translate(-8px,-8px) scale(1.04);}
 @media(max-width:900px){.serv-split{grid-template-columns:1fr;}.serv-panel{padding:44px 26px;}}
+
+
+/* ═══ NECESIDAD ═══ */
+#necesidad{background:var(--white);}
+.need-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+.need-card{background:var(--white);padding:30px 26px 26px;display:flex;flex-direction:column;gap:10px;color:var(--ink);position:relative;transition:background .45s var(--ease-fluid),transform .45s var(--ease-fluid);}
+.need-card svg{width:30px;height:30px;color:var(--teal-a11y);margin-bottom:6px;transition:transform .6s var(--ease-fluid);}
+.need-q{font-family:var(--font-d);font-size:22px;font-weight:600;line-height:1.1;}
+.need-a{color:var(--ink-soft);font-size:15px;line-height:1.55;flex:1;}
+.need-go{font-family:var(--font-m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-a11y);display:flex;gap:8px;align-items:center;}
+.need-go i{font-style:normal;transition:transform .45s var(--ease-fluid);}
+.need-card:hover,.need-card:focus-visible{background:var(--teal-soft);}
+.need-card:hover svg{transform:translateY(-3px);}
+.need-card:hover .need-go i{transform:translateX(6px);}
+.need-help{background:var(--ink);color:var(--paper);}.need-help .need-a{color:rgba(245,243,238,.75);}.need-help svg,.need-help .need-go{color:#9FD0D6;}.need-help:hover,.need-help:focus-visible{background:var(--teal-deep);}
+@media(max-width:1024px){.need-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.need-grid{grid-template-columns:1fr;}.need-card{padding:24px 22px;}}
+
+/* ═══ REPARACIONES ═══ */
+#reparaciones{background:var(--paper);}
+.rep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.rep-card{position:relative;text-align:left;background:var(--white);border:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column;gap:8px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .35s var(--ease-fluid),box-shadow .45s var(--ease-fluid),transform .45s var(--ease-fluid);}
+.rep-card svg{width:30px;height:30px;color:var(--teal-a11y);margin-bottom:4px;}
+.rep-n{font-family:var(--font-d);font-size:24px;font-weight:600;}
+.rep-d{color:var(--ink-soft);font-size:15px;line-height:1.55;}
+.rep-check{position:absolute;top:18px;right:18px;width:22px;height:22px;border:1px solid var(--line-strong);border-radius:50%;transition:background .3s,border-color .3s;}
+.rep-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(25,74,82,.45);}
+.rep-card[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);}
+.rep-card[aria-pressed="true"] .rep-check{background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--teal);}
+.rep-card:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+.rep-bar{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;background:var(--ink);color:var(--paper);}
+.rep-sel{font-family:var(--font-m);font-size:13px;letter-spacing:.04em;margin:0;}
+.rep-bar .btn.solid{background:var(--teal-a11y);border-color:var(--teal-a11y);color:#fff;}
+@media(max-width:900px){.rep-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.rep-grid{grid-template-columns:1fr;}.rep-card{padding:22px 20px;}}
+
+/* ═══ SERVICIOS (6) ═══ */
+.serv-split{grid-template-columns:repeat(3,1fr);}
+.serv-panel.reveal{padding:44px 36px;}
+.serv-panel h3{font-size:26px;}
+.serv-go{font-family:var(--font-m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-a11y);display:inline-flex;gap:8px;}
+.serv-go i{font-style:normal;transition:transform .45s var(--ease-fluid);}
+.serv-panel:hover .serv-go i{transform:translateX(6px);}
+@media(max-width:1024px){.serv-split{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.serv-split{grid-template-columns:1fr;}.serv-panel.reveal{padding:36px 24px;}}
+
+/* ═══ EMPRESAS ═══ */
+#empresas{background:var(--teal-deep);color:var(--paper);}
+#empresas .eyebrow{color:#9FD0D6;}
+#empresas .s-title{color:var(--paper);}
+#empresas .s-title em{color:#9FD0D6;}
+#empresas .btn.teal{border-color:#9FD0D6;color:#9FD0D6;margin-top:10px;}
+#empresas .btn.teal:hover{background:#9FD0D6;color:var(--teal-deep);}
+.emp-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;}
+.emp-lead{color:rgba(245,243,238,.82);line-height:1.7;margin:18px 0 24px;max-width:520px;}
+.emp-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16);}
+.emp-list li{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16);}
+.emp-list b{font-family:var(--font-d);font-size:20px;font-weight:600;}
+.emp-list span{color:rgba(245,243,238,.75);font-size:15px;line-height:1.5;}
+@media(max-width:900px){.emp-grid{grid-template-columns:1fr;gap:40px;}.emp-list li{grid-template-columns:1fr;gap:4px;}}
+
+/* ═══ POR QUÉ (6) ═══ */
+.cm-grid .cm-item:nth-child(n+4){border-top:1px solid #33383A;}
+.cm-grid .cm-item:nth-child(3n){border-right:none;}
+@media(max-width:820px){.cm-grid .cm-item:nth-child(n+4){border-top:none;}}
+
+/* ═══ COTIZADOR ═══ */
+.ct-lead{color:rgba(245,243,238,.75);line-height:1.7;margin:-6px 0 26px;max-width:460px;}
+.ct-photos{font-size:13.5px;color:#9A9EA0;margin:0;}
+.ct-photos a{color:#7FBFC7;text-decoration:underline;}
+@media(prefers-reduced-motion:reduce){.need-card,.need-card svg,.rep-card,.need-go i,.serv-go i{transition:none;}}
 
 /* ═══ TRABAJOS ═══ */
 #trabajos{background:var(--paper);}
@@ -815,14 +927,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     </a>
     <div class="nav-links">
       <a href="#servicios">Servicios</a>
-      <a href="#trabajos">Trabajos</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#reparaciones">Reparaciones</a>
       <a href="#proceso">Proceso</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="#contacto" class="btn solid">Iniciar proyecto</a>
+      <a href="#contacto" class="btn solid">Solicitar cotización</a>
       <button id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -831,12 +944,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- ═══ MOBILE MENU ═══ -->
 <div id="mobileMenu" inert>
   <a href="#servicios">Servicios</a>
-      <a href="#trabajos">Trabajos</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#reparaciones">Reparaciones</a>
   <a href="#proceso">Proceso</a>
   <a href="#proyectos">Proyectos</a>
   <a href="#nosotros">Nosotros</a>
   <a href="#faq">FAQ</a>
-  <a href="#contacto" class="btn solid mm-cta">Iniciar proyecto</a>
+  <a href="#contacto" class="btn solid mm-cta">Solicitar cotización</a>
 </div>
 
 <main id="main-content">
@@ -855,11 +969,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   </div>
   <div class="wrap hero-grid">
     <div>
-      <h1 class="hero-h1"><span class="eyebrow">TEPIC · NAYARIT — ARQUITECTOS &amp; CONSTRUCCIÓN</span><span class="ln"><span>Del trazo exacto</span></span><span class="ln"><span>a la obra <em>terminada</em>.</span></span></h1>
-      <p class="hero-sub hero-rise d1">Diseñamos y construimos con precisión de plano técnico: cada proyecto empieza como una línea isométrica y termina como un espacio real, sin desvíos entre uno y otro.</p>
+      <h1 class="hero-h1"><span class="eyebrow">TEPIC · NAYARIT — ARQUITECTOS &amp; CONSTRUCCIÓN</span><span class="ln"><span>¿Necesitas construir,</span></span><span class="ln"><span>remodelar o <em>reparar</em></span></span><span class="ln"><span>tu propiedad?</span></span></h1>
+      <p class="hero-sub hero-rise d1">Desde pequeños arreglos hasta grandes proyectos, tenemos soluciones para tus espacios. Arquitectura, construcción, reparaciones y mantenimiento con un mismo equipo en Tepic y Xalisco.</p>
       <div class="hero-ctas hero-rise d2">
-        <a href="#contacto" class="btn solid">Iniciar proyecto →</a>
-        <a href="#proyectos" class="btn outline">Ver proyectos</a>
+        <a href="#contacto" class="btn solid">Solicitar cotización →</a>
+        <a href="#necesidad" class="btn outline">Conocer servicios</a>
       </div>
       <div class="hero-stats hero-rise d3">
         <div class="hero-stat"><b data-to="12" data-suffix="+">12+</b><span>Años de experiencia</span></div>
@@ -886,87 +1000,173 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   </div>
 </section>
 
-<!-- ═══ EN RESUMEN ═══ -->
-<section id="resumen">
+<!-- ═══ ¿QUÉ NECESITAS SOLUCIONAR? ═══ -->
+<section id="necesidad">
   <div class="wrap">
-    <div class="res-inner reveal">
-      <div class="eyebrow">En resumen</div>
-      <h2 class="s-title res-title">Qué hacemos, dónde<br>y cómo <em>empezar</em>.</h2>
-      <p class="res-lead">ISOVAL es un estudio de arquitectura y construcción con sede en Tepic, Nayarit. Diseñamos y construimos con el mismo equipo, del primer trazo a la entrega de llaves, para que lo que se dibuja sea exactamente lo que se construye.</p>
-      <div class="res-cta">
-        <a href="https://wa.me/5213111614155?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20ISOVAL" class="btn solid" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp →</a>
-        <button type="button" class="btn outline" data-share aria-label="Compartir esta página">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="15" height="15" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-          <span class="share-label">Compartir</span>
-        </button>
+    <div class="s-head reveal">
+      <div class="eyebrow">Empecemos por tu necesidad</div>
+      <h2 class="s-title">¿Qué necesitas <em>solucionar</em>?</h2>
+    </div>
+    <nav class="need-grid" aria-label="Elige lo que necesitas">
+      <a class="need-card reveal" href="#reparaciones" data-servicio="Reparación">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+        <span class="need-q">Tengo reparaciones pendientes</span>
+        <span class="need-a">Plomería, electricidad, pintura y albañilería.</span>
+        <span class="need-go">Ver solución<i aria-hidden="true">→</i></span>
+      </a>
+      <a class="need-card reveal" href="#servicios" data-servicio="Remodelación">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+        <span class="need-q">Quiero remodelar mi casa</span>
+        <span class="need-a">Interiores, cocinas, baños, fachadas y terrazas.</span>
+        <span class="need-go">Ver solución<i aria-hidden="true">→</i></span>
+      </a>
+      <a class="need-card reveal" href="#servicios" data-servicio="Construcción">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 20h20M4 20V10h6v10M14 20V4h6v16M7 13h0M17 8h0M17 12h0"/></svg>
+        <span class="need-q">Necesito construir una propiedad</span>
+        <span class="need-a">Casa, local o edificio con presupuesto cerrado.</span>
+        <span class="need-go">Ver solución<i aria-hidden="true">→</i></span>
+      </a>
+      <a class="need-card reveal" href="#reparaciones" data-servicio="Impermeabilización">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg>
+        <span class="need-q">Tengo humedad o filtraciones</span>
+        <span class="need-a">Diagnóstico, impermeabilización y reparación.</span>
+        <span class="need-go">Ver solución<i aria-hidden="true">→</i></span>
+      </a>
+      <a class="need-card reveal" href="#empresas" data-servicio="Mantenimiento empresarial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21V7l9-4 9 4v14M8 21v-4h8v4M8 11h0M12 11h0M16 11h0"/></svg>
+        <span class="need-q">Necesito mantenimiento para mi negocio</span>
+        <span class="need-a">Hoteles, oficinas, clínicas y comercios.</span>
+        <span class="need-go">Ver solución<i aria-hidden="true">→</i></span>
+      </a>
+      <a class="need-card reveal" href="#servicios" data-servicio="Diseño arquitectónico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+        <span class="need-q">Quiero diseñar un proyecto</span>
+        <span class="need-a">Diseño, proyecto ejecutivo y renders 3D.</span>
+        <span class="need-go">Ver solución<i aria-hidden="true">→</i></span>
+      </a>
+      <a class="need-card reveal" href="#servicios" data-servicio="Valuación">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M6 7l-3 7a3 3 0 006 0zM18 7l-3 7a3 3 0 006 0zM12 4v16M8 20h8"/></svg>
+        <span class="need-q">Necesito conocer el valor de una propiedad</span>
+        <span class="need-a">Valuación para comprar, vender o invertir.</span>
+        <span class="need-go">Ver solución<i aria-hidden="true">→</i></span>
+      </a>
+      <a class="need-card need-help reveal" href="https://wa.me/5213111614155?text=Hola%2C%20no%20s%C3%A9%20exactamente%20qu%C3%A9%20servicio%20necesito%2C%20%C2%BFme%20ayudan%3F" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.3-.6L3 21l1.7-5a8.2 8.2 0 01-.7-3.4 8.4 8.4 0 018.5-8.4 8.4 8.4 0 019 8.4z"/></svg>
+        <span class="need-q">¿No sabes qué necesitas?</span>
+        <span class="need-a">Cuéntanos el problema por WhatsApp y te orientamos sin costo.</span>
+        <span class="need-go">Escribir ahora<i aria-hidden="true">→</i></span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══ REPARACIONES Y ARREGLOS ═══ -->
+<section id="reparaciones">
+  <div class="wrap">
+    <div class="trab-head">
+      <div class="s-head reveal">
+        <div class="eyebrow">Nuevo · Reparaciones y arreglos del hogar</div>
+        <h2 class="s-title">Los pendientes de tu casa,<br><em>resueltos</em> por arquitectos.</h2>
       </div>
-      <nav class="res-cards" aria-label="Resumen de la página">
-        <a class="res-card" href="#servicios">
-          <span class="res-card-n">01</span>
-          <svg class="res-card-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
-          <span class="res-card-k">Diseño y obra</span>
-          <span class="res-card-v">Un mismo equipo del primer trazo a la entrega de llaves.</span>
-          <span class="res-card-go">Ver servicios<i aria-hidden="true">→</i></span>
-        </a>
-        <a class="res-card" href="#ubicacion">
-          <span class="res-card-n">02</span>
-          <svg class="res-card-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <span class="res-card-k">Tepic y Riviera Nayarit</span>
-          <span class="res-card-v">Bahía de Banderas activa; Puerto Vallarta a consulta.</span>
-          <span class="res-card-go">Ver zonas<i aria-hidden="true">→</i></span>
-        </a>
-        <a class="res-card" href="#proceso">
-          <span class="res-card-n">03</span>
-          <svg class="res-card-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-          <span class="res-card-k">Cinco etapas</span>
-          <span class="res-card-v">Diagnóstico, diseño, planeación, obra y entrega llave en mano.</span>
-          <span class="res-card-go">Ver proceso<i aria-hidden="true">→</i></span>
-        </a>
-        <a class="res-card" href="#contacto">
-          <span class="res-card-n">04</span>
-          <svg class="res-card-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.3-.6L3 21l1.7-5a8.2 8.2 0 01-.7-3.4 8.4 8.4 0 018.5-8.4 8.4 8.4 0 019 8.4z"/></svg>
-          <span class="res-card-k">Consulta sin costo</span>
-          <span class="res-card-v">La primera visita o asesoría no tiene costo ni compromiso.</span>
-          <span class="res-card-go">Cómo empezar<i aria-hidden="true">→</i></span>
-        </a>
-      </nav>
+      <p class="trab-lead reveal">Elige uno o varios servicios y te enviamos la cotización por WhatsApp. Cada trabajo se revisa con el mismo rigor técnico de una obra: diagnóstico, presupuesto claro y supervisión.</p>
+    </div>
+    <div class="rep-grid reveal" role="group" aria-label="Selecciona los servicios que necesitas">
+      <button type="button" class="rep-card" aria-pressed="false" data-rep="Plomería">
+        <span class="rep-check" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3v6a5 5 0 0010 0V3M12 14v7M9 21h6"/></svg>
+        <span class="rep-n">Plomería</span>
+        <span class="rep-d">Fugas, drenajes, instalaciones hidráulicas, baños y cocinas.</span>
+      </button>
+      <button type="button" class="rep-card" aria-pressed="false" data-rep="Electricidad">
+        <span class="rep-check" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        <span class="rep-n">Electricidad</span>
+        <span class="rep-d">Contactos, iluminación, cableado y tableros.</span>
+      </button>
+      <button type="button" class="rep-card" aria-pressed="false" data-rep="Pintura">
+        <span class="rep-check" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h14v5H4zM18 6h2v6h-8v3M11 15h2v6h-2z"/></svg>
+        <span class="rep-n">Pintura</span>
+        <span class="rep-d">Interiores, fachadas y acabados para casas y negocios.</span>
+      </button>
+      <button type="button" class="rep-card" aria-pressed="false" data-rep="Albañilería">
+        <span class="rep-check" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18v5H3zM3 12h18v5H3zM9 7v5M15 12v5M6 17v4M18 17v4"/></svg>
+        <span class="rep-n">Albañilería</span>
+        <span class="rep-d">Muros, pisos, grietas, banquetas y adecuaciones.</span>
+      </button>
+      <button type="button" class="rep-card" aria-pressed="false" data-rep="Impermeabilización">
+        <span class="rep-check" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11zM9 14a3 3 0 003 3"/></svg>
+        <span class="rep-n">Impermeabilización</span>
+        <span class="rep-d">Azoteas y muros: humedad y filtraciones resueltas antes de lluvias.</span>
+      </button>
+      <button type="button" class="rep-card" aria-pressed="false" data-rep="Mantenimiento general">
+        <span class="rep-check" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <span class="rep-n">Mantenimiento general</span>
+        <span class="rep-d">Revisión preventiva y arreglos para que todo siga funcionando.</span>
+      </button>
+    </div>
+    <div class="rep-bar reveal">
+      <p class="rep-sel" id="repSel" aria-live="polite">Selecciona los servicios que necesitas.</p>
+      <a href="https://wa.me/5213111614155?text=Hola%2C%20necesito%20una%20cotizaci%C3%B3n%20de%20reparaci%C3%B3n%20con%20ISOVAL" class="btn solid" id="repWa" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp →</a>
     </div>
   </div>
 </section>
+
 
 <!-- ═══ SERVICIOS ═══ -->
 <section id="servicios">
   <div class="wrap">
     <div class="s-head reveal">
-      <div class="eyebrow">Servicios</div>
-      <h2 class="s-title">Dos disciplinas.<br>Un solo <em>responsable</em>.</h2>
+      <div class="eyebrow">Arquitectura · Construcción</div>
+      <h2 class="s-title">Arquitectura y construcción,<br>desde lo que <em>necesitas</em>.</h2>
     </div>
   </div>
   <div class="wrap">
     <div class="serv-split">
       <div class="serv-panel reveal">
         <span class="serv-ghost">01</span>
-        <span class="serv-num">01 — ARQUITECTURA</span>
-        <h3>Diseño Arquitectónico</h3>
-        <p>Proyectos que equilibran forma, función y contexto — de la idea al plano ejecutivo, listo para construirse sin ambigüedades.</p>
-        <ul class="serv-list">
-          <li>Diseño residencial y comercial</li>
-          <li>Diseño de interiores</li>
-          <li>Renders y visualización 3D</li>
-          <li>Planos y memoria descriptiva</li>
-        </ul>
+        <span class="serv-num">01 — DISEÑO</span>
+        <h3>Diseño arquitectónico</h3>
+        <p>¿Tienes un terreno o una idea y no sabes por dónde empezar? Convertimos tu idea en un proyecto funcional, bien orientado y a tu medida.</p>
+        <a class="serv-go" href="#contacto" data-servicio="Diseño arquitectónico">Cotizar este servicio <i aria-hidden="true">→</i></a>
       </div>
       <div class="serv-panel reveal">
         <span class="serv-ghost">02</span>
-        <span class="serv-num">02 — CONSTRUCCIÓN</span>
-        <h3>Construcción Integral</h3>
-        <p>Ejecutamos cada proyecto con estándares técnicos exigentes, cronograma claro y control de calidad de principio a fin.</p>
-        <ul class="serv-list">
-          <li>Construcción residencial</li>
-          <li>Edificios y locales comerciales</li>
-          <li>Remodelaciones</li>
-          <li>Acabados y supervisión de obra</li>
-        </ul>
+        <span class="serv-num">02 — PROYECTO EJECUTIVO</span>
+        <h3>Proyecto ejecutivo</h3>
+        <p>¿Necesitas planos para tramitar licencia o construir sin improvisar? Entregamos planos, memoria descriptiva y especificaciones listos para obra.</p>
+        <a class="serv-go" href="#contacto" data-servicio="Proyecto ejecutivo">Cotizar este servicio <i aria-hidden="true">→</i></a>
+      </div>
+      <div class="serv-panel reveal">
+        <span class="serv-ghost">03</span>
+        <span class="serv-num">03 — RENDER 3D</span>
+        <h3>Renderizado 3D</h3>
+        <p>¿Quieres ver tu casa o tu local antes de invertir? Te mostramos el resultado en imágenes realistas para decidir con certeza.</p>
+        <a class="serv-go" href="#contacto" data-servicio="Renderizado 3D">Cotizar este servicio <i aria-hidden="true">→</i></a>
+      </div>
+      <div class="serv-panel reveal">
+        <span class="serv-ghost">04</span>
+        <span class="serv-num">04 — OBRA</span>
+        <h3>Construcción y supervisión</h3>
+        <p>¿Te preocupa que la obra se salga de presupuesto o de tiempo? Construimos con presupuesto ejecutivo cerrado, cronograma y reportes de avance.</p>
+        <a class="serv-go" href="#contacto" data-servicio="Construcción y supervisión">Cotizar este servicio <i aria-hidden="true">→</i></a>
+      </div>
+      <div class="serv-panel reveal">
+        <span class="serv-ghost">05</span>
+        <span class="serv-num">05 — REMODELACIÓN</span>
+        <h3>Remodelaciones</h3>
+        <p>¿Tu espacio ya no te funciona? Remodelamos interiores, fachadas, cocinas, baños y locales, por etapas si lo necesitas.</p>
+        <a class="serv-go" href="#contacto" data-servicio="Remodelaciones">Cotizar este servicio <i aria-hidden="true">→</i></a>
+      </div>
+      <div class="serv-panel reveal">
+        <span class="serv-ghost">06</span>
+        <span class="serv-num">06 — VALUACIÓN</span>
+        <h3>Valuación de inmuebles</h3>
+        <p>¿Vas a comprar, vender o invertir? Te ayudamos a conocer el valor de la propiedad con criterio técnico de arquitectos.</p>
+        <a class="serv-go" href="#contacto" data-servicio="Valuación de inmuebles">Cotizar este servicio <i aria-hidden="true">→</i></a>
       </div>
     </div>
   </div>
@@ -1012,6 +1212,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <p class="trab-giros"><strong>Atendemos:</strong> casas · hoteles · restaurantes · escuelas · clínicas · oficinas · locales comerciales</p>
       <a href="https://wa.me/5213111614155?text=Hola%2C%20quiero%20una%20visita%20de%20diagn%C3%B3stico%20para%20reparaci%C3%B3n%20o%20remodelaci%C3%B3n" class="btn solid" target="_blank" rel="noopener noreferrer">Agendar visita gratuita →</a>
     </div>
+  </div>
+</section>
+
+<!-- ═══ MANTENIMIENTO EMPRESARIAL ═══ -->
+<section id="empresas">
+  <div class="wrap emp-grid">
+    <div class="reveal">
+      <div class="eyebrow">Mantenimiento empresarial</div>
+      <h2 class="s-title">Tu negocio necesita seguir funcionando.<br>Nosotros nos encargamos de su <em>mantenimiento</em>.</h2>
+      <p class="emp-lead">Somos tu proveedor externo de mantenimiento: preventivo y correctivo, programado por etapas para no detener tu operación, con un solo responsable y reportes de cada visita.</p>
+      <a href="#contacto" class="btn teal" data-servicio="Mantenimiento empresarial">Solicitar propuesta empresarial →</a>
+    </div>
+    <ul class="emp-list reveal">
+      <li><b>Hoteles</b><span>Habitaciones, áreas comunes, albercas e impermeabilización.</span></li>
+      <li><b>Inmobiliarias</b><span>Reparaciones antes de vender o rentar cada propiedad.</span></li>
+      <li><b>Administradores de propiedades</b><span>Mantenimiento entre inquilinos y reservaciones.</span></li>
+      <li><b>Oficinas</b><span>Adecuaciones, pintura, iluminación e instalaciones.</span></li>
+      <li><b>Restaurantes</b><span>Cocinas, baños, terrazas, plomería y electricidad.</span></li>
+      <li><b>Clínicas y consultorios</b><span>Adecuación de espacios y acabados de fácil limpieza.</span></li>
+      <li><b>Comercios</b><span>Fachadas, interiores y mantenimiento general.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -1143,8 +1364,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section id="compromiso">
   <div class="wrap">
     <div class="cm-head reveal">
-      <div class="eyebrow">Nuestro compromiso</div>
-      <h2>Lo que entregamos es<br>lo que está en el <em>plano</em>.</h2>
+      <div class="eyebrow">¿Por qué contratarnos?</div>
+      <h2>Planeamos, comunicamos<br>y <em>cumplimos</em>.</h2>
     </div>
     <div class="cm-grid reveal">
       <div class="cm-item">
@@ -1162,6 +1383,69 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <h3>Cronograma que se cumple</h3>
         <p>Fijamos fechas en la fase de planeación y las sostenemos hasta la entrega. El plan es el plan.</p>
       </div>
+      <div class="cm-item">
+        <div class="cm-num">04</div>
+        <h3>Comunicación constante</h3>
+        <p>Reportes de avance durante la obra y un responsable que te contesta. Siempre sabes en qué va tu proyecto.</p>
+      </div>
+      <div class="cm-item">
+        <div class="cm-num">05</div>
+        <h3>Atención personalizada</h3>
+        <p>Visitamos tu propiedad, escuchamos lo que necesitas y te proponemos la solución adecuada. La primera visita no tiene costo.</p>
+      </div>
+      <div class="cm-item">
+        <div class="cm-num">06</div>
+        <h3>Soluciones integrales</h3>
+        <p>Desde una reparación hasta una obra completa: diseño, construcción y mantenimiento con el mismo equipo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EN RESUMEN ═══ -->
+<section id="resumen">
+  <div class="wrap">
+    <div class="res-inner reveal">
+      <div class="eyebrow">En resumen</div>
+      <h2 class="s-title res-title">Qué hacemos, dónde<br>y cómo <em>empezar</em>.</h2>
+      <p class="res-lead">ISOVAL es un estudio de arquitectura y construcción con sede en Tepic, Nayarit. Diseñamos y construimos con el mismo equipo, del primer trazo a la entrega de llaves, para que lo que se dibuja sea exactamente lo que se construye.</p>
+      <div class="res-cta">
+        <a href="https://wa.me/5213111614155?text=Hola%2C%20quiero%20iniciar%20un%20proyecto%20con%20ISOVAL" class="btn solid" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp →</a>
+        <button type="button" class="btn outline" data-share aria-label="Compartir esta página">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="15" height="15" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <span class="share-label">Compartir</span>
+        </button>
+      </div>
+      <nav class="res-cards" aria-label="Resumen de la página">
+        <a class="res-card" href="#servicios">
+          <span class="res-card-n">01</span>
+          <svg class="res-card-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+          <span class="res-card-k">Diseño y obra</span>
+          <span class="res-card-v">Un mismo equipo del primer trazo a la entrega de llaves.</span>
+          <span class="res-card-go">Ver servicios<i aria-hidden="true">→</i></span>
+        </a>
+        <a class="res-card" href="#ubicacion">
+          <span class="res-card-n">02</span>
+          <svg class="res-card-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span class="res-card-k">Tepic y Riviera Nayarit</span>
+          <span class="res-card-v">Bahía de Banderas activa; Puerto Vallarta a consulta.</span>
+          <span class="res-card-go">Ver zonas<i aria-hidden="true">→</i></span>
+        </a>
+        <a class="res-card" href="#proceso">
+          <span class="res-card-n">03</span>
+          <svg class="res-card-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span class="res-card-k">Cinco etapas</span>
+          <span class="res-card-v">Diagnóstico, diseño, planeación, obra y entrega llave en mano.</span>
+          <span class="res-card-go">Ver proceso<i aria-hidden="true">→</i></span>
+        </a>
+        <a class="res-card" href="#contacto">
+          <span class="res-card-n">04</span>
+          <svg class="res-card-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.3-.6L3 21l1.7-5a8.2 8.2 0 01-.7-3.4 8.4 8.4 0 018.5-8.4 8.4 8.4 0 019 8.4z"/></svg>
+          <span class="res-card-k">Consulta sin costo</span>
+          <span class="res-card-v">La primera visita o asesoría no tiene costo ni compromiso.</span>
+          <span class="res-card-go">Cómo empezar<i aria-hidden="true">→</i></span>
+        </a>
+      </nav>
     </div>
   </div>
 </section>
@@ -1228,8 +1512,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section id="contacto">
   <div class="wrap ct-grid">
     <div class="reveal">
-      <div class="eyebrow">Contáctanos</div>
-      <h2 class="s-title">Empecemos con<br>el <em>trazo</em>.</h2>
+      <div class="eyebrow">Cotizador</div>
+      <h2 class="s-title">Tú tienes el problema.<br>Nosotros, la <em>solución</em>.</h2>
+      <p class="ct-lead">Cuéntanos qué necesitas y te respondemos con los siguientes pasos. El presupuesto definitivo se confirma después de la visita de diagnóstico, que no tiene costo.</p>
       <div class="ct-info-list">
         <div class="ct-block"><div class="ct-label">Teléfono</div><div class="ct-val"><a href="tel:+523111614155">311 161 4155</a></div></div>
         <div class="ct-block"><div class="ct-label">Email</div><div class="ct-val"><a href="mailto:isovalinc@gmail.com">isovalinc@gmail.com</a></div></div>
@@ -1250,20 +1535,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <input type="text" id="ctContacto" name="contacto" placeholder="311 000 0000" required>
       </div>
       <div>
-        <label for="ctTipo">Tipo de proyecto</label>
+        <label for="ctTipo">Tipo de servicio</label>
         <select id="ctTipo" name="tipo">
-          <option>Diseño arquitectónico</option>
+          <option>Reparación</option>
+          <option>Impermeabilización</option>
+          <option>Remodelación</option>
           <option>Construcción</option>
-          <option>Diseño + Construcción</option>
+          <option>Diseño arquitectónico</option>
+          <option>Proyecto ejecutivo</option>
+          <option>Renderizado 3D</option>
+          <option>Construcción y supervisión</option>
+          <option>Mantenimiento empresarial</option>
+          <option>Valuación</option>
           <option>Aún no lo sé</option>
         </select>
       </div>
       <div>
-        <label for="ctMensaje">Cuéntanos brevemente</label>
-        <textarea id="ctMensaje" name="mensaje" rows="3" placeholder="Ubicación, tipo de espacio, presupuesto estimado..."></textarea>
+        <label for="ctUbicacion">Ubicación</label>
+        <input type="text" id="ctUbicacion" name="ubicacion" placeholder="Colonia y ciudad">
       </div>
+      <div>
+        <label for="ctMensaje">Describe lo que necesitas</label>
+        <textarea id="ctMensaje" name="mensaje" rows="3" placeholder="Qué hay que construir, remodelar o reparar, medidas aproximadas..."></textarea>
+      </div>
+      <p class="ct-photos">¿Tienes fotos del espacio o del problema? <a href="https://wa.me/5213111614155?text=Hola%2C%20les%20env%C3%ADo%20fotos%20para%20mi%20cotizaci%C3%B3n" target="_blank" rel="noopener noreferrer">Envíalas por WhatsApp</a> después de mandar el formulario.</p>
       <input type="checkbox" name="botcheck" class="ct-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn solid">Enviar mensaje →</button>
+      <button type="submit" class="btn solid">Solicitar cotización →</button>
       <p class="ct-status" id="ctStatus" role="status" aria-live="polite"></p>
       <p class="ct-privacy">Tus datos se usan solo para responder tu proyecto — nunca se comparten con terceros.</p>
     </form>
@@ -1286,7 +1583,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <div class="foot-col">
           <h3>Navegación</h3>
           <a href="#servicios">Servicios</a>
-      <a href="#trabajos">Trabajos</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#reparaciones">Reparaciones</a>
           <a href="#proyectos">Proyectos</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#faq">FAQ</a>
@@ -1607,10 +1905,11 @@ function initContactForm(){
   }
 
   function toWhatsApp(fd){
-    var txt='Hola, quiero iniciar un proyecto con ISOVAL%0A'+
+    var txt='Hola, quiero una cotización con ISOVAL%0A'+
       'Nombre: '+encodeURIComponent(fd.get('nombre')||'')+'%0A'+
       'Contacto: '+encodeURIComponent(fd.get('contacto')||'')+'%0A'+
       'Tipo: '+encodeURIComponent(fd.get('tipo')||'')+'%0A'+
+      'Ubicación: '+encodeURIComponent(fd.get('ubicacion')||'')+'%0A'+
       'Mensaje: '+encodeURIComponent(fd.get('mensaje')||'');
     window.location.href='https://wa.me/'+WA_NUMBER+'?text='+txt;
   }
@@ -1654,6 +1953,27 @@ function initContactForm(){
 }
 
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',boot); } else { boot(); }
+})();
+</script>
+
+<script>
+(function(){
+  var WA='https://wa.me/5213111614155?text=';
+  var cards=document.querySelectorAll('.rep-card'), sel=document.getElementById('repSel'), wa=document.getElementById('repWa');
+  function upd(){
+    var c=[].filter.call(cards,function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){return b.dataset.rep;});
+    sel.textContent=c.length?('Seleccionado: '+c.join(', ')):'Selecciona los servicios que necesitas.';
+    var msg='Hola, necesito una cotización de ISOVAL para: '+(c.length?c.join(', '):'reparación')+'. Mi ubicación es: ';
+    wa.href=WA+encodeURIComponent(msg);
+  }
+  cards.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();});});
+  var tipo=document.getElementById('ctTipo');
+  document.querySelectorAll('[data-servicio]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(!tipo)return; var v=a.dataset.servicio;
+      for(var i=0;i<tipo.options.length;i++){ if(tipo.options[i].text===v){ tipo.selectedIndex=i; break; } }
+    });
+  });
 })();
 </script>
 </body>

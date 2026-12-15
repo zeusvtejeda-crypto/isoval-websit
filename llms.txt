@@ -6,12 +6,16 @@ ISOVAL diseña y construye proyectos residenciales y comerciales con precisión 
 
 ## Secciones del sitio
 
-- [Servicios](https://isoval.com.mx/#servicios): diseño arquitectónico y construcción integral.
+- [¿Qué necesitas solucionar?](https://isoval.com.mx/#necesidad): selector de necesidades que lleva al servicio adecuado.
+- [Reparaciones](https://isoval.com.mx/#reparaciones): plomería, electricidad, pintura, albañilería, impermeabilización y mantenimiento general, con cotización por WhatsApp.
+- [Servicios](https://isoval.com.mx/#servicios): diseño arquitectónico, proyecto ejecutivo, renderizado 3D, construcción y supervisión, remodelaciones y valuación.
+- [Trabajos](https://isoval.com.mx/#trabajos): galería de remodelación, reparación y mantenimiento.
+- [Empresas](https://isoval.com.mx/#empresas): mantenimiento para hoteles, inmobiliarias, oficinas, restaurantes, clínicas y comercios.
 - [Proceso](https://isoval.com.mx/#proceso): las 5 etapas del proyecto, de diagnóstico a entrega.
 - [Proyectos](https://isoval.com.mx/#proyectos): portafolio de obra en Nayarit.
 - [Nosotros](https://isoval.com.mx/#nosotros): equipo, forma de trabajo y compromisos.
 - [Preguntas frecuentes](https://isoval.com.mx/#faq): zonas, tiempos, presupuesto y cómo empezar.
-- [Contacto](https://isoval.com.mx/#contacto): formulario y datos directos.
+- [Cotizador](https://isoval.com.mx/#contacto): tipo de servicio, ubicación y descripción; presupuesto definitivo tras visita de diagnóstico sin costo.
 
 ## Servicios
 
