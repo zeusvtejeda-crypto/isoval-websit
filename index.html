@@ -439,6 +439,32 @@ section{padding:120px 0;scroll-margin-top:88px;}
 .serv-panel:hover .serv-ghost{transform:translate(-8px,-8px) scale(1.04);}
 @media(max-width:900px){.serv-split{grid-template-columns:1fr;}.serv-panel{padding:44px 26px;}}
 
+/* ═══ TRABAJOS ═══ */
+#trabajos{background:var(--paper);}
+.trab-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px;}
+.trab-head .s-head{margin-bottom:0;}
+.trab-lead{max-width:420px;color:var(--ink-soft);line-height:1.7;}
+.trab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+.trab-card{position:relative;overflow:hidden;background:var(--ink);aspect-ratio:4/5;display:block;color:var(--paper);}
+.trab-card picture,.trab-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.trab-card img{transform:scale(1.02);transition:transform 1.2s var(--ease-fluid),filter .8s var(--ease-fluid);filter:saturate(.9);}
+.trab-card::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,30,31,0) 35%,rgba(27,30,31,.55) 62%,rgba(25,74,82,.92) 100%);transition:opacity .6s var(--ease-fluid);}
+.trab-card:hover img,.trab-card:focus-visible img{transform:scale(1.08);filter:saturate(1.05);}
+.trab-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:32px 30px;}
+.trab-num{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;color:#9FD0D6;display:block;margin-bottom:12px;}
+.trab-card h3{font-size:28px;line-height:1.05;color:var(--paper);margin-bottom:10px;}
+.trab-card p{font-size:15px;line-height:1.6;color:rgba(245,243,238,.82);max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--ease-fluid),opacity .5s var(--ease-fluid);}
+.trab-card:hover p,.trab-card:focus-visible p{max-height:120px;opacity:1;}
+.trab-line{display:block;width:36px;height:1px;background:var(--silver);margin-top:16px;transition:width .7s var(--ease-fluid);}
+.trab-card:hover .trab-line{width:90px;}
+.trab-foot{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;margin-top:48px;padding-top:32px;border-top:1px solid var(--line);}
+.trab-giros{font-family:var(--font-m);font-size:13px;letter-spacing:.06em;color:var(--ink-soft);line-height:1.8;}
+.trab-giros strong{color:var(--ink);font-weight:500;}
+@media(hover:none){.trab-card p{max-height:none;opacity:1;}}
+@media(max-width:1024px){.trab-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.trab-grid{grid-template-columns:1fr;}.trab-card{aspect-ratio:5/4;}.trab-body{padding:24px 22px;}.trab-card h3{font-size:24px;}}
+@media(prefers-reduced-motion:reduce){.trab-card img,.trab-card p,.trab-line{transition:none;}}
+
 /* ═══ PROCESO — flow diagram ═══ */
 #proceso{background:var(--paper);}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
@@ -789,6 +815,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     </a>
     <div class="nav-links">
       <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
       <a href="#proceso">Proceso</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#nosotros">Nosotros</a>
@@ -804,6 +831,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- ═══ MOBILE MENU ═══ -->
 <div id="mobileMenu" inert>
   <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
   <a href="#proceso">Proceso</a>
   <a href="#proyectos">Proyectos</a>
   <a href="#nosotros">Nosotros</a>
@@ -940,6 +968,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
           <li>Acabados y supervisión de obra</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRABAJOS ═══ -->
+<section id="trabajos">
+  <div class="wrap">
+    <div class="trab-head">
+      <div class="s-head reveal">
+        <div class="eyebrow">Trabajos</div>
+        <h2 class="s-title">Remodelamos, reparamos<br>y <em>mantenemos</em>.</h2>
+      </div>
+      <p class="trab-lead reveal">Para casas y negocios en Tepic y la Riviera Nayarit: el mismo rigor de una obra nueva aplicado a cada reparación, con presupuesto cerrado y sin costos ocultos.</p>
+    </div>
+    <div class="trab-grid">
+      <a class="trab-card reveal" href="#contacto" aria-label="Remodelación de interiores — cotizar">
+        <picture><source srcset="/imgs/sol-2.webp" type="image/webp"><img src="/imgs/sol-2.jpg" alt="Remodelación interior — sala abierta al patio, Casa Puertas del Sol" loading="lazy" width="1280" height="720"></picture>
+        <div class="trab-body"><span class="trab-num">01 — INTERIORES</span><h3>Remodelación de interiores</h3><p>Salas, cocinas, baños, oficinas y consultorios: redistribución, acabados e iluminación.</p><span class="trab-line"></span></div>
+      </a>
+      <a class="trab-card reveal" href="#contacto" aria-label="Terrazas, azoteas e impermeabilización — cotizar">
+        <picture><source srcset="/imgs/terraza.webp" type="image/webp"><img src="/imgs/terraza.jpg" alt="Terraza bar — remodelación exterior en Tepic" loading="lazy" width="1600" height="900"></picture>
+        <div class="trab-body"><span class="trab-num">02 — AZOTEAS</span><h3>Terrazas e impermeabilización</h3><p>Impermeabilización antes de lluvias, azoteas habitables, terrazas y bares exteriores.</p><span class="trab-line"></span></div>
+      </a>
+      <a class="trab-card reveal" href="#contacto" aria-label="Albercas, jardines y exteriores — cotizar">
+        <picture><source srcset="/imgs/alberca.webp" type="image/webp"><img src="/imgs/alberca.jpg" alt="Alberca y paisaje — construcción exterior en Riviera Nayarit" loading="lazy" width="1600" height="900"></picture>
+        <div class="trab-body"><span class="trab-num">03 — EXTERIORES</span><h3>Albercas y jardines</h3><p>Construcción y rehabilitación de albercas, paisajismo, andadores y áreas comunes.</p><span class="trab-line"></span></div>
+      </a>
+      <a class="trab-card reveal" href="#contacto" aria-label="Pérgolas y estructuras — cotizar">
+        <picture><source srcset="/imgs/pergola.webp" type="image/webp"><img src="/imgs/pergola.jpg" alt="Pérgola lounge — construcción exterior en Nayarit" loading="lazy" width="1600" height="900"></picture>
+        <div class="trab-body"><span class="trab-num">04 — ESTRUCTURAS</span><h3>Pérgolas y estructuras</h3><p>Pérgolas, techumbres, celosías y herrería a la medida, con cálculo y ejecución propios.</p><span class="trab-line"></span></div>
+      </a>
+      <a class="trab-card reveal" href="#contacto" aria-label="Mantenimiento y reparaciones — cotizar">
+        <picture><source srcset="/imgs/sol-5.webp" type="image/webp"><img src="/imgs/sol-5.jpg" alt="Patio interior con árbol y jardinera — Casa Puertas del Sol" loading="lazy" width="1280" height="720"></picture>
+        <div class="trab-body"><span class="trab-num">05 — MANTENIMIENTO</span><h3>Mantenimiento y reparaciones</h3><p>Pintura, instalaciones eléctricas e hidráulicas, humedades, grietas y mantenimiento preventivo.</p><span class="trab-line"></span></div>
+      </a>
+      <a class="trab-card reveal" href="#contacto" aria-label="Ampliaciones y locales comerciales — cotizar">
+        <img src="/imgs/riviera.jpg" alt="Proyecto Riviera — construcción real en Riviera Nayarit" loading="lazy" width="1100" height="739">
+        <div class="trab-body"><span class="trab-num">06 — NEGOCIOS</span><h3>Ampliaciones y locales</h3><p>Adecuación de locales, hoteles, escuelas y clínicas por etapas, sin detener la operación.</p><span class="trab-line"></span></div>
+      </a>
+    </div>
+    <div class="trab-foot reveal">
+      <p class="trab-giros"><strong>Atendemos:</strong> casas · hoteles · restaurantes · escuelas · clínicas · oficinas · locales comerciales</p>
+      <a href="https://wa.me/5213111614155?text=Hola%2C%20quiero%20una%20visita%20de%20diagn%C3%B3stico%20para%20reparaci%C3%B3n%20o%20remodelaci%C3%B3n" class="btn solid" target="_blank" rel="noopener noreferrer">Agendar visita gratuita →</a>
     </div>
   </div>
 </section>
@@ -1215,6 +1286,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <div class="foot-col">
           <h3>Navegación</h3>
           <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
           <a href="#proyectos">Proyectos</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#faq">FAQ</a>
