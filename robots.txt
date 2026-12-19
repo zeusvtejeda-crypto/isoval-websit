@@ -1,9 +1,9 @@
 User-agent: *
 Allow: /
 
-# AI / LLM crawlers — allowed (brand discoverability)
+# Rastreadores de IA: búsqueda/asistentes permitidos; entrenamiento de modelos bloqueado
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -12,10 +12,10 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: Claude-Web
-Allow: /
+Disallow: /
 
 User-agent: PerplexityBot
 Allow: /
@@ -24,15 +24,18 @@ User-agent: Perplexity-User
 Allow: /
 
 User-agent: CCBot
-Allow: /
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
 
 User-agent: Bytespider
-Allow: /
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 Sitemap: https://isoval.com.mx/sitemap.xml
