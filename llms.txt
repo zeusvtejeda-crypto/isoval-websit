@@ -6,7 +6,7 @@ ISOVAL diseña y construye proyectos residenciales y comerciales con precisión 
 
 ## Secciones del sitio
 
-- [¿Qué necesitas solucionar?](https://isoval.com.mx/#necesidad): selector de necesidades que lleva al servicio adecuado.
+- [¿Qué necesita solucionar?](https://isoval.com.mx/#necesidad): selector de necesidades que lleva al servicio adecuado.
 - [Reparaciones](https://isoval.com.mx/#reparaciones): plomería, electricidad, pintura, albañilería, impermeabilización y mantenimiento general, con cotización por WhatsApp.
 - [Servicios](https://isoval.com.mx/#servicios): diseño arquitectónico, proyecto ejecutivo, renderizado 3D, construcción y supervisión, remodelaciones y valuación.
 - [Trabajos](https://isoval.com.mx/#trabajos): galería de remodelación, reparación y mantenimiento.
@@ -58,10 +58,10 @@ Portafolio en Nayarit ([ver galería](https://isoval.com.mx/#proyectos)): Jardí
 Todas las respuestas en [isoval.com.mx/#faq](https://isoval.com.mx/#faq):
 
 - **¿Qué zonas cubren?** Tepic, Bahía de Banderas y Riviera Nayarit de forma activa. Puerto Vallarta caso por caso.
-- **¿Manejan diseño y construcción juntos, o por separado?** Ambos, con el mismo equipo. También proyectos solo de diseño o solo de construcción si ya tienes planos.
+- **¿Manejan diseño y construcción juntos, o por separado?** Ambos, con el mismo equipo. También proyectos solo de diseño o solo de construcción si ya tiene planos.
 - **¿Cuánto dura un proyecto?** Una remodelación puede tomar 6-10 semanas; una construcción residencial completa, de 6 a 12 meses. El cronograma exacto se define en planeación.
 - **¿El presupuesto puede cambiar a mitad de obra?** El presupuesto ejecutivo se cierra antes de iniciar construcción; solo cambia si el cliente solicita modificaciones fuera del alcance original.
-- **¿Cómo empiezo?** Escríbenos por WhatsApp o llena el formulario de contacto. Agendamos una visita/consulta inicial sin costo.
+- **¿Cómo empiezo?** Escríbanos por WhatsApp o llene el formulario de contacto. Agendamos una visita/consulta inicial sin costo.
 
 ## Contacto
 
