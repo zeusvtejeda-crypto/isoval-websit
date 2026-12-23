@@ -12,13 +12,17 @@
 # dos esten activas el navegador aplica la interseccion, asi que no se pisan.
 # Si algun dia cambia una, cambiar la otra: la del <meta> esta en index.html.
 #
+# script-src deja pasar static.cloudflareinsights.com: es la analitica sin cookies
+# que Cloudflare agrega sola. Envia al propio dominio (/cdn-cgi/rum), asi que
+# connect-src no necesita otro permiso.
+#
 # connect-src deja pasar api.web3forms.com por el fetch() del formulario de
 # contacto. El 'unsafe-inline' es por el <style> y los <script> que van dentro
 # del propio index.html (sin hashes a proposito: cualquier edicion al HTML los
 # invalidaria y la pagina quedaria en blanco sin aviso).
 
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
