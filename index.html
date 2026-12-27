@@ -2113,5 +2113,14 @@ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded
   setTimeout(function(){ms.forEach(function(m){m.classList.add('in');});},4000);
 })();
 </script>
+<!-- Aviso de cookies -->
+<aside id="ckAviso" aria-label="Cookies" hidden style="position:fixed;left:12px;right:96px;bottom:20px;z-index:450;max-width:400px;display:none;gap:12px;align-items:center;background:#fff;color:#1b1b1b;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:13px/1.5 Jost,system-ui,sans-serif">
+  <p style="margin:0">No usamos cookies de publicidad. <a href="/aviso-de-privacidad/" style="color:inherit;text-decoration:underline">Aviso de privacidad</a></p>
+  <button type="button" style="flex-shrink:0;background:#1b1b1b;color:#fff;border:0;border-radius:6px;padding:10px 14px;cursor:pointer;font:inherit">Entendido</button>
+</aside>
+<script>
+(function(){var a=document.getElementById('ckAviso');try{if(localStorage.getItem('aviso-cookies')==='1')return}catch(e){}a.hidden=false;a.style.display='flex';
+a.querySelector('button').addEventListener('click',function(){try{localStorage.setItem('aviso-cookies','1')}catch(e){}a.style.display='none';a.hidden=true})})();
+</script>
 </body>
 </html>
